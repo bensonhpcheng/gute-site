@@ -3,6 +3,9 @@
    gute.js
    ───────────────────────────────────────── */
 
+// On the staging preview, forms act normally but never send real submissions.
+const IS_STAGING = document.documentElement.dataset.env === "staging";
+
 // ─── SCROLL REVEAL ───────────────────────
 const revealObserver = new IntersectionObserver(
   (entries) =>
@@ -76,12 +79,16 @@ document
 
     try {
       // Google Apps Script requires no-cors mode (it returns opaque response)
-      await fetch(SHEETS_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
+      if (IS_STAGING) {
+        console.info("[staging] waitlist submission skipped:", payload);
+      } else {
+        await fetch(SHEETS_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+      }
       showSuccess();
     } catch (err) {
       console.error("Form submission error:", err);
@@ -201,12 +208,16 @@ document
       };
 
       try {
-        await fetch(SHEETS_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
+        if (IS_STAGING) {
+          console.info("[staging] popup submission skipped:", payload);
+        } else {
+          await fetch(SHEETS_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+        }
       } catch (err) {
         console.error("Popup submission error:", err);
       }

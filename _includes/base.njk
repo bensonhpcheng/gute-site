@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en"{% if env.staging %} data-env="staging"{% endif %}>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ title }}</title>
     <meta name="description" content="{{ description or 'GÜTE Crunch is a functional dark-chocolate snack bar with 10g fiber, 6g plant protein, seven ancient grains and seeds, and real fruit. Gut-friendly, gluten-free, and vegan.' }}">
     <link rel="canonical" href="https://thegutecompany.com{{ page.url }}">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="{% if env.staging %}noindex, nofollow{% else %}index, follow{% endif %}">
     <meta name="theme-color" content="#2C1208">
 
     <!-- Open Graph -->
@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Courier+Prime:wght@400;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/gute.css">
+    <link rel="stylesheet" href="/css/gute.css?v={{ build.version }}">
 
     <script type="application/ld+json">
     {
@@ -47,6 +47,7 @@
     {% block styles %}{% endblock %}
 </head>
 <body>
+{% if env.staging %}<div class="staging-ribbon">Staging preview · not live · forms don't submit</div>{% endif %}
 
 <!-- NAV -->
 <nav>
@@ -83,6 +84,7 @@
         <div class="footer-domain">thegutecompany.com</div>
         <div class="footer-copy">© 2026 The Gute Company, DBA Gute Foods — All rights reserved.</div>
     </div>
+    <p class="footer-disclaimer">Nutrition values, fiber and protein amounts, and food comparisons on this site are preliminary and may change as recipes are finalized. Product information is for general reference only and is not medical or dietary advice.</p>
 </footer>
 
 <!-- ─── EMAIL CAPTURE POPUP ─── -->
@@ -109,6 +111,6 @@
     </div>
 </div>
 
-<script src="/js/gute.js"></script>
+<script src="/js/gute.js?v={{ build.version }}"></script>
 </body>
 </html>

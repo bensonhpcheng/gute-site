@@ -2,7 +2,12 @@
 permalink: /robots.txt
 eleventyExcludeFromCollections: true
 ---
+{% if env.staging -%}
+User-agent: *
+Disallow: /
+{%- else -%}
 User-agent: *
 Allow: /
 
 Sitemap: https://thegutecompany.com/sitemap.xml
+{%- endif %}

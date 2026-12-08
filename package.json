@@ -6,7 +6,9 @@
     "convert:heic": "npm install --no-save --no-package-lock heic-convert && node scripts/convert-heic.js",
     "build": "eleventy",
     "start": "eleventy --serve",
-    "dev": "eleventy --serve --incremental"
+    "dev": "eleventy --serve --incremental",
+    "dev:staging": "SITE_ENV=staging eleventy --serve",
+    "build:staging": "SITE_ENV=staging eleventy"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.0.0"

@@ -31,18 +31,67 @@ permalink: /ingredients.html
     .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 300; color: var(--stamp); line-height: 1; margin-bottom: 0.4rem; }
     .stat-label { font-family: 'Courier Prime', monospace; font-size: 0.52rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--text-soft); }
 
-    /* ─── 1 GÜTE = ___ ─── */
-    .eq-wrap { margin: -3.5rem 0 6rem; }
-    .eq-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.7rem, 3.5vw, 2.4rem); font-weight: 300; color: var(--dark); margin-bottom: 0.4rem; }
+    /* ─── 1 GÜTE = ___  (interactive pile-up slider) ─── */
+    .eq { margin: -3rem 0 6rem; background: var(--chocolate); border-radius: 12px; padding: 2.75rem 2.5rem 2rem; color: var(--parchment); position: relative; overflow: hidden; box-shadow: 0 24px 60px rgba(22,10,4,0.22); }
+    .eq::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 50% 70% at 8% 90%, rgba(107,48,128,0.35), transparent 65%), radial-gradient(ellipse 40% 50% at 95% 5%, rgba(200,164,106,0.16), transparent 60%); }
+    .eq > * { position: relative; }
+    .eq-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.25rem; flex-wrap: wrap; margin-bottom: 2.25rem; }
+    .eq-kicker { font-family: 'Courier Prime', monospace; font-size: 0.56rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--grain); margin-bottom: 0.6rem; }
+    .eq-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 300; line-height: 1; color: var(--parchment); }
     .eq-title em { font-style: italic; color: var(--berry-pink); }
-    .eq-sub { font-size: 0.9rem; color: var(--text-mid); margin-bottom: 1.5rem; }
-    .eq-group { font-family: 'Courier Prime', monospace; font-size: 0.56rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--stamp); margin: 1.75rem 0 0.8rem; }
-    .eq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; }
-    .eq-tile { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 1.1rem 0.9rem; text-align: center; }
-    .eq-emoji { font-size: 2rem; line-height: 1; display: block; margin-bottom: 0.55rem; }
-    .eq-amount { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 600; color: var(--dark); line-height: 1.15; }
-    .eq-note { font-size: 0.72rem; color: var(--text-soft); margin-top: 0.3rem; line-height: 1.4; }
-    .eq-foot { font-size: 0.7rem; color: var(--text-ghost); margin-top: 1.25rem; line-height: 1.6; }
+    .eq-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid rgba(240,230,208,0.14); }
+    .eq-tab { font-family: 'Courier Prime', monospace; font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(240,230,208,0.6); background: none; border: 0; border-radius: 999px; padding: 0.6rem 1.1rem; cursor: pointer; transition: background 0.25s, color 0.25s; }
+    .eq-tab:hover { color: var(--parchment); }
+    .eq-tab.is-active { background: var(--berry-pink); color: var(--dark); font-weight: 700; }
+
+    .eq-stage { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 2rem; min-height: 290px; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; outline: none; }
+    .eq-one { text-align: center; }
+    .eq-one-num { font-family: 'Cormorant Garamond', serif; font-size: 5.5rem; font-weight: 300; line-height: 0.8; color: var(--parchment); }
+    .eq-bar { width: 118px; height: 40px; margin: 0.9rem auto 0.7rem; border-radius: 8px; background: linear-gradient(180deg, #3A1A0C, #1A0802); position: relative; box-shadow: inset 0 0 0 2px rgba(194,96,144,0.55), 0 8px 18px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 0.72rem; letter-spacing: 0.35em; color: var(--parchment); }
+    .eq-bar .u { color: var(--berry-pink); }
+    .eq-one-val { font-family: 'Courier Prime', monospace; font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--grain); }
+    .eq-equals { font-family: 'Cormorant Garamond', serif; font-size: 4.5rem; font-weight: 300; color: var(--berry-pink); line-height: 1; }
+
+    .eq-result { min-width: 0; transition: opacity 0.22s ease, transform 0.22s ease; }
+    .eq-result.is-out { opacity: 0; transform: translateX(-14px); }
+    .eq-pile { display: flex; flex-wrap: wrap; align-content: flex-end; gap: 0.15rem 0.35rem; min-height: 128px; margin-bottom: 1.1rem; font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1; }
+    .eq-pile.dense { font-size: clamp(1.5rem, 2.8vw, 2.05rem); }
+    .eq-item { display: inline-block; animation: eqDrop 0.55s cubic-bezier(0.25, 1.4, 0.5, 1) both; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.35)); }
+    .eq-item.partial { opacity: 0.4; transform: scale(0.7); animation-name: eqDropPartial; }
+    @keyframes eqDrop { from { opacity: 0; transform: translateY(-70px) rotate(-25deg); } to { opacity: 1; transform: translateY(0) rotate(0); } }
+    @keyframes eqDropPartial { from { opacity: 0; transform: translateY(-70px) scale(0.7); } to { opacity: 0.4; transform: translateY(0) scale(0.7); } }
+    .eq-amount { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 400; line-height: 1; color: var(--parchment); }
+    .eq-food { font-family: 'Courier Prime', monospace; font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--grain); margin-top: 0.55rem; }
+    .eq-quip { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.25rem; color: var(--berry-light); margin-top: 0.75rem; }
+
+    .eq-controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
+    .eq-dots { display: flex; gap: 0.45rem; }
+    .eq-dot { width: 9px; height: 9px; border-radius: 50%; border: 0; padding: 0; background: rgba(240,230,208,0.22); cursor: pointer; transition: background 0.2s, transform 0.2s; }
+    .eq-dot.is-active { background: var(--berry-pink); transform: scale(1.3); }
+    .eq-arrows { display: flex; align-items: center; gap: 0.5rem; }
+    .eq-hint { font-family: 'Courier Prime', monospace; font-size: 0.5rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(240,230,208,0.4); margin-right: 0.5rem; }
+    .eq-arrow { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(240,230,208,0.25); background: none; color: var(--parchment); font-size: 1rem; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
+    .eq-arrow:hover { background: var(--berry-pink); border-color: var(--berry-pink); color: var(--dark); }
+    .eq-progress { height: 2px; background: rgba(240,230,208,0.1); border-radius: 2px; margin-top: 1.25rem; overflow: hidden; }
+    .eq-progress span { display: block; height: 100%; width: 0; background: var(--berry-pink); }
+    .eq-progress span.run { animation: eqProg var(--eq-dur, 4.5s) linear forwards; }
+    .eq.is-paused .eq-progress span.run { animation-play-state: paused; }
+    @keyframes eqProg { to { width: 100%; } }
+    .eq-foot { font-size: 0.68rem; color: rgba(240,230,208,0.4); margin-top: 1rem; line-height: 1.6; }
+
+    @media (max-width: 760px) {
+        .eq { padding: 2rem 1.25rem 1.5rem; }
+        .eq-stage { grid-template-columns: auto auto; justify-content: center; text-align: center; gap: 0.75rem 1.25rem; min-height: 0; }
+        .eq-result { grid-column: 1 / -1; }
+        .eq-pile { justify-content: center; min-height: 96px; }
+        .eq-one-num { font-size: 4rem; }
+        .eq-equals { font-size: 3.5rem; }
+        .eq-hint { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .eq-item, .eq-item.partial { animation: none; }
+        .eq-result { transition: none; }
+    }
 
     /* ─── INGREDIENT CARDS ─── */
     .ing-section { margin-bottom: 5rem; }
@@ -164,30 +213,46 @@ permalink: /ingredients.html
         <div class="stat-cell"><div class="stat-num">20</div><div class="stat-label">Total Ingredients</div></div>
     </div>
 
-    <!-- 1 GÜTE = ___ -->
-    <div class="eq-wrap reveal">
-        <h2 class="eq-title">1 GÜTE <em>=</em> ___</h2>
-        <p class="eq-sub">What it takes to match one serving of GÜTE Crunch.</p>
-
-        <p class="eq-group">🌾 10g fiber is about…</p>
-        <div class="eq-grid">
-            <div class="eq-tile"><span class="eq-emoji">🍎</span><div class="eq-amount">2+ apples</div><div class="eq-note">~4.4g each</div></div>
-            <div class="eq-tile"><span class="eq-emoji">🍌</span><div class="eq-amount">3 bananas</div><div class="eq-note">~3.1g each</div></div>
-            <div class="eq-tile"><span class="eq-emoji">🍞</span><div class="eq-amount">5 slices</div><div class="eq-note">whole wheat bread</div></div>
-            <div class="eq-tile"><span class="eq-emoji">🥕</span><div class="eq-amount">6 carrots</div><div class="eq-note">~1.7g each</div></div>
-            <div class="eq-tile"><span class="eq-emoji">🥬</span><div class="eq-amount">11 cups</div><div class="eq-note">of raw kale</div></div>
-            <div class="eq-tile"><span class="eq-emoji">🍚</span><div class="eq-amount">16 cups</div><div class="eq-note">of white rice</div></div>
+    <!-- 1 GÜTE = ___  (interactive pile-up slider; data lives in the script below) -->
+    <section class="eq reveal" id="eq" aria-roledescription="carousel" aria-label="What one serving of GÜTE Crunch equals">
+        <div class="eq-head">
+            <div>
+                <p class="eq-kicker">One serving. Do the math.</p>
+                <h2 class="eq-title">1 GÜTE <em>=</em> ___</h2>
+            </div>
+            <div class="eq-tabs" role="tablist">
+                <button class="eq-tab is-active" role="tab" aria-selected="true" data-mode="fiber">🌾 Fiber</button>
+                <button class="eq-tab" role="tab" aria-selected="false" data-mode="protein">🌱 Protein</button>
+            </div>
         </div>
 
-        <p class="eq-group">🌱 6g plant protein is about…</p>
-        <div class="eq-grid">
-            <div class="eq-tile"><span class="eq-emoji">🥚</span><div class="eq-amount">1 egg</div><div class="eq-note">without the egg</div></div>
-            <div class="eq-tile"><span class="eq-emoji">🥜</span><div class="eq-amount">2 tbsp peanut butter</div><div class="eq-note">without the peanuts</div></div>
-            <div class="eq-tile"><span class="eq-emoji">🥗</span><div class="eq-amount">¾ cup quinoa</div><div class="eq-note">cooked</div></div>
+        <div class="eq-stage" tabindex="0" aria-live="polite">
+            <div class="eq-one">
+                <div class="eq-one-num">1</div>
+                <div class="eq-bar">G<span class="u">Ü</span>TE</div>
+                <div class="eq-one-val" data-eq="val">10g fiber</div>
+            </div>
+            <div class="eq-equals" aria-hidden="true">=</div>
+            <div class="eq-result">
+                <div class="eq-pile" data-eq="pile" aria-hidden="true">🍎🍎</div>
+                <div class="eq-amount" data-eq="amount">2+ apples</div>
+                <div class="eq-food" data-eq="food">medium, skin on</div>
+                <div class="eq-quip" data-eq="quip">An apple a day? Make it two and a bit.</div>
+            </div>
         </div>
 
-        <p class="eq-foot">Food values are approximate, from USDA FoodData Central. Comparisons use the current GÜTE Crunch panel (10g fiber, 6g protein per serving), which is preliminary and being recalculated.</p>
-    </div>
+        <div class="eq-controls">
+            <div class="eq-dots" data-eq="dots"></div>
+            <div class="eq-arrows">
+                <span class="eq-hint">Tap to roll</span>
+                <button class="eq-arrow" data-eq="prev" aria-label="Previous">←</button>
+                <button class="eq-arrow" data-eq="next" aria-label="Next">→</button>
+            </div>
+        </div>
+        <div class="eq-progress"><span data-eq="bar"></span></div>
+
+        <p class="eq-foot">Food values are approximate (USDA FoodData Central). Based on the current GÜTE Crunch panel of 10g fiber and 6g plant protein per serving, which is preliminary and being recalculated.</p>
+    </section>
 
     <!-- NUTRITION FACTS -->
     <div class="ing-section reveal">
@@ -873,5 +938,138 @@ permalink: /ingredients.html
         // Keep an open panel correctly sized if the window is resized.
         window.addEventListener('resize', fit, { passive: true });
     });
+</script>
+
+<script>
+/* ── 1 GÜTE = ___ pile-up slider ──────────────────────────────
+   Edit the comparisons here. n = how many emoji drop in;
+   partial = adds one faded emoji for the "+" in "2+ apples".  */
+(function () {
+    const DATA = {
+        fiber: { val: '10g fiber', items: [
+            { e: '🍎', n: 2, partial: true, amount: '2+ apples',   food: 'medium, skin on',     quip: 'An apple a day? Make it two and a bit.' },
+            { e: '🍌', n: 3, amount: '3 bananas',  food: 'medium',              quip: "That's a lot of peeling." },
+            { e: '🍞', n: 5, amount: '5 slices',   food: 'whole wheat bread',   quip: 'Half a loaf, give or take.' },
+            { e: '🥕', n: 6, amount: '6 carrots',  food: 'medium, raw',         quip: 'Crunchy, sure. But six?' },
+            { e: '🥬', n: 11, amount: '11 cups',   food: 'raw kale',            quip: "You're going to need a bigger bowl." },
+            { e: '🍚', n: 16, amount: '16 cups',   food: 'cooked white rice',   quip: 'Good luck with that.' }
+        ]},
+        protein: { val: '6g plant protein', items: [
+            { e: '🥚', n: 1, amount: '1 egg',      food: 'large',               quip: 'Same protein. Zero egg.' },
+            { e: '🥜', n: 2, amount: '2 tbsp',     food: 'peanut butter',       quip: 'The protein, none of the peanuts.' },
+            { e: '🥣', n: 1, amount: '¾ cup',      food: 'cooked quinoa',       quip: 'Already one of our seven grains.' }
+        ]}
+    };
+    const DUR = 4500;
+
+    const root = document.getElementById('eq');
+    if (!root) return;
+    const $ = (k) => root.querySelector('[data-eq="' + k + '"]');
+    const stage = root.querySelector('.eq-stage');
+    const result = root.querySelector('.eq-result');
+    const tabs = root.querySelectorAll('.eq-tab');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    root.style.setProperty('--eq-dur', DUR + 'ms');
+
+    let mode = 'fiber', i = 0, timer = null, visible = false, hovered = false;
+
+    function buildDots() {
+        const dots = $('dots');
+        dots.innerHTML = '';
+        DATA[mode].items.forEach((it, k) => {
+            const b = document.createElement('button');
+            b.className = 'eq-dot' + (k === i ? ' is-active' : '');
+            b.setAttribute('aria-label', it.amount + ' ' + it.food);
+            b.addEventListener('click', (ev) => { ev.stopPropagation(); go(k); });
+            dots.appendChild(b);
+        });
+    }
+
+    function paint() {
+        const it = DATA[mode].items[i];
+        $('val').textContent = DATA[mode].val;
+        const pile = $('pile');
+        pile.innerHTML = '';
+        const total = it.n + (it.partial ? 1 : 0);
+        pile.classList.toggle('dense', total > 8);
+        const step = Math.min(90, 900 / total);
+        for (let k = 0; k < total; k++) {
+            const s = document.createElement('span');
+            s.className = 'eq-item' + (it.partial && k === total - 1 ? ' partial' : '');
+            s.textContent = it.e;
+            s.style.animationDelay = (k * step) + 'ms';
+            pile.appendChild(s);
+        }
+        $('amount').textContent = it.amount;
+        $('food').textContent = it.food;
+        $('quip').textContent = it.quip;
+        root.querySelectorAll('.eq-dot').forEach((d, k) => d.classList.toggle('is-active', k === i));
+    }
+
+    function restartBar() {
+        const bar = $('bar');
+        bar.classList.remove('run');
+        void bar.offsetWidth;
+        if (!reduce && visible) bar.classList.add('run');
+    }
+
+    function go(k) {
+        const n = DATA[mode].items.length;
+        i = (k + n) % n;
+        if (reduce) { paint(); return schedule(); }
+        result.classList.add('is-out');
+        setTimeout(() => { paint(); result.classList.remove('is-out'); }, 220);
+        schedule();
+    }
+
+    function schedule() {
+        clearTimeout(timer);
+        restartBar();
+        if (reduce || !visible || hovered) return;
+        timer = setTimeout(() => go(i + 1), DUR);
+    }
+
+    function setMode(m) {
+        if (m === mode) return;
+        mode = m; i = 0;
+        tabs.forEach(t => {
+            const on = t.dataset.mode === m;
+            t.classList.toggle('is-active', on);
+            t.setAttribute('aria-selected', on);
+        });
+        buildDots();
+        go(0);
+    }
+
+    tabs.forEach(t => t.addEventListener('click', () => setMode(t.dataset.mode)));
+    $('next').addEventListener('click', (ev) => { ev.stopPropagation(); go(i + 1); });
+    $('prev').addEventListener('click', (ev) => { ev.stopPropagation(); go(i - 1); });
+    stage.addEventListener('click', () => go(i + 1));
+    stage.addEventListener('keydown', (ev) => {
+        if (ev.key === 'ArrowRight' || ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); go(i + 1); }
+        if (ev.key === 'ArrowLeft') { ev.preventDefault(); go(i - 1); }
+    });
+
+    // Swipe on phones
+    let x0 = null;
+    stage.addEventListener('touchstart', (ev) => { x0 = ev.touches[0].clientX; }, { passive: true });
+    stage.addEventListener('touchend', (ev) => {
+        if (x0 === null) return;
+        const dx = ev.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 40) { ev.preventDefault(); go(dx < 0 ? i + 1 : i - 1); }
+        x0 = null;
+    });
+
+    // Pause on hover; only auto-roll while on screen
+    root.addEventListener('mouseenter', () => { hovered = true; root.classList.add('is-paused'); clearTimeout(timer); });
+    root.addEventListener('mouseleave', () => { hovered = false; root.classList.remove('is-paused'); schedule(); });
+    new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+        if (visible) { paint(); schedule(); } else { clearTimeout(timer); }
+    }, { threshold: 0.35 }).observe(root);
+
+    buildDots();
+    paint();
+})();
 </script>
 {% endblock %}
