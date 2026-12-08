@@ -19,7 +19,9 @@ Not published: `docs/` is in `.eleventyignore`.
 
 - 2026-12-08 — Staging setup (on `staging` branch): `_data/env.js` (SITE_ENV=staging → noindex meta, robots Disallow, yellow STAGING ribbon, forms skip real submissions); `npm run dev:staging` / `build:staging`. Site-wide footer disclaimer added (Benson: claims not blocked, use a disclaimer instead).
 - Flow: feature branch → merge into `staging` → check preview (desktop + mobile) → Benson OK → merge `staging` into `main` (live).
-- Staging host: not set up yet (option: Netlify or Cloudflare Pages building the `staging` branch with SITE_ENV=staging).
+- 2026-12-08 — Staging host live: Netlify builds the `staging` branch (public URL, used for feedback from Li and others). URL: https://gute-site.netlify.app/ (verified: robots.txt blocks crawlers → SITE_ENV=staging is active). Benson wants more changes on staging before the next go-live.
+
+- 2026-12-08 — Staging: Products header → "Different ways to enjoy a nutrient-dense snack, packed with fiber and protein." (new `.pp-title-long` size); Story name card → "Every bar is built to be "good" for your gut."
 
 ## Decisions
 - 2026-12-08 — Claims: Approved Claims list is not a blocker; keep claims, cover with a disclaimer (footer, site-wide).
