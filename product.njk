@@ -1,0 +1,78 @@
+---
+pagination:
+  data: products
+  size: 1
+  alias: product
+permalink: "/products/{{ product.slug }}.html"
+activePage: products
+eleventyComputed:
+  title: "{{ product.name }} — GÜTE"
+  description: "{{ product.metaDescription }}"
+---
+{% extends "base.njk" %}
+
+{% block content %}
+{% from "product-card.njk" import productCard %}
+<section class="pp-hero">
+    <div class="pp-hero-inner">
+        <p class="pp-eyebrow"><a href="/products.html" style="color:inherit;text-decoration:none;">The Lineup</a> / {{ product.name }}</p>
+        <span class="pp-status {{ product.status }}">{{ product.statusLabel }}</span>
+        <h1 class="pp-title">{{ product.name }}</h1>
+        <p class="pp-tagline">{{ product.tagline }}</p>
+        <p class="pp-pack">{{ product.pack }}</p>
+    </div>
+</section>
+
+<section class="pp-body">
+    <div class="pp-body-inner">
+        <div class="pp-visual reveal">
+            {% if product.image %}
+            <img src="{{ product.image }}" alt="{{ product.name }}">
+            {% else %}
+            <div class="pp-visual-placeholder"><span class="ph-name">{{ product.name }}</span><span class="ph-note">Photo coming</span></div>
+            {% endif %}
+        </div>
+
+        <div class="reveal d1">
+            <p class="pp-summary">{{ product.summary }}</p>
+
+            {% if product.flavors.length %}
+            <p class="pp-h">Flavors</p>
+            <div class="pp-flavors">
+                {% for f in product.flavors %}
+                <div class="pp-flavor"><strong>{{ f.name }}</strong><span>{{ f.note }}</span></div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <p class="pp-h">Why it's different</p>
+            <ul class="pp-highlights">
+                {% for h in product.highlights %}<li>{{ h }}</li>{% endfor %}
+            </ul>
+
+            <p class="pp-h">What's inside</p>
+            <dl class="pp-inside">
+                {% for row in product.inside %}
+                <div class="pp-inside-row"><dt>{{ row.label }}</dt><dd>{{ row.detail }}</dd></div>
+                {% endfor %}
+            </dl>
+
+            <p class="pp-nfp">{{ product.nfp }}</p>
+
+            <div class="pp-links">
+                <a href="/#reserve" class="pp-cta">{% if product.status == "available" %}Find us at a pop-up →{% else %}Get notified →{% endif %}</a>
+                {% for l in product.links %}<a href="{{ l.href }}" class="pp-link">{{ l.label }}</a>{% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="pp-section">
+    <div class="pp-section-inner">
+        <h2 class="pp-section-title">More from <em>GÜTE</em></h2>
+        <div class="pc-grid">
+            {% for p in products %}{% if p.slug != product.slug %}{{ productCard(p) }}{% endif %}{% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

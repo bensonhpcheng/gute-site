@@ -1,0 +1,30 @@
+---
+title: The Lineup — GÜTE
+description: "Every GÜTE product, built on the same ancient-grain, six-fiber core: GÜTE Crunch, the new Gute Cookie, and GÜTE Sticks."
+activePage: products
+permalink: /products.html
+---
+{% extends "base.njk" %}
+
+{% block content %}
+{% from "product-card.njk" import productCard %}
+<section class="pp-hero">
+    <div class="pp-hero-inner">
+        <p class="pp-eyebrow">The Lineup</p>
+        <h1 class="pp-title">One core.<br><em>Different ways to eat it.</em></h1>
+        <p class="pp-tagline">Every GÜTE product starts from the same base: seven ancient grains and seeds, pea and rice protein, and six dietary fibers.</p>
+    </div>
+</section>
+
+<section class="pp-section">
+    <div class="pp-section-inner">
+        <div class="pc-grid">
+            {% for p in products %}{{ productCard(p) }}{% endfor %}
+        </div>
+        <div class="pp-links" style="margin-top:3rem;">
+            <a href="/#reserve" class="pp-cta">Join the waitlist →</a>
+            <a href="/ingredients.html" class="pp-link">Meet the core ingredients</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

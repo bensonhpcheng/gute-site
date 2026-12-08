@@ -31,6 +31,19 @@ permalink: /ingredients.html
     .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 300; color: var(--stamp); line-height: 1; margin-bottom: 0.4rem; }
     .stat-label { font-family: 'Courier Prime', monospace; font-size: 0.52rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--text-soft); }
 
+    /* ─── 1 GÜTE = ___ ─── */
+    .eq-wrap { margin: -3.5rem 0 6rem; }
+    .eq-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.7rem, 3.5vw, 2.4rem); font-weight: 300; color: var(--dark); margin-bottom: 0.4rem; }
+    .eq-title em { font-style: italic; color: var(--berry-pink); }
+    .eq-sub { font-size: 0.9rem; color: var(--text-mid); margin-bottom: 1.5rem; }
+    .eq-group { font-family: 'Courier Prime', monospace; font-size: 0.56rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--stamp); margin: 1.75rem 0 0.8rem; }
+    .eq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; }
+    .eq-tile { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 1.1rem 0.9rem; text-align: center; }
+    .eq-emoji { font-size: 2rem; line-height: 1; display: block; margin-bottom: 0.55rem; }
+    .eq-amount { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 600; color: var(--dark); line-height: 1.15; }
+    .eq-note { font-size: 0.72rem; color: var(--text-soft); margin-top: 0.3rem; line-height: 1.4; }
+    .eq-foot { font-size: 0.7rem; color: var(--text-ghost); margin-top: 1.25rem; line-height: 1.6; }
+
     /* ─── INGREDIENT CARDS ─── */
     .ing-section { margin-bottom: 5rem; }
     .ing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
@@ -149,6 +162,31 @@ permalink: /ingredients.html
         <div class="stat-cell"><div class="stat-num">10g</div><div class="stat-label">Dietary Fiber</div></div>
         <div class="stat-cell"><div class="stat-num">6g</div><div class="stat-label">Plant Protein</div></div>
         <div class="stat-cell"><div class="stat-num">20</div><div class="stat-label">Total Ingredients</div></div>
+    </div>
+
+    <!-- 1 GÜTE = ___ -->
+    <div class="eq-wrap reveal">
+        <h2 class="eq-title">1 GÜTE <em>=</em> ___</h2>
+        <p class="eq-sub">What it takes to match one serving of GÜTE Crunch.</p>
+
+        <p class="eq-group">🌾 10g fiber is about…</p>
+        <div class="eq-grid">
+            <div class="eq-tile"><span class="eq-emoji">🍎</span><div class="eq-amount">2+ apples</div><div class="eq-note">~4.4g each</div></div>
+            <div class="eq-tile"><span class="eq-emoji">🍌</span><div class="eq-amount">3 bananas</div><div class="eq-note">~3.1g each</div></div>
+            <div class="eq-tile"><span class="eq-emoji">🍞</span><div class="eq-amount">5 slices</div><div class="eq-note">whole wheat bread</div></div>
+            <div class="eq-tile"><span class="eq-emoji">🥕</span><div class="eq-amount">6 carrots</div><div class="eq-note">~1.7g each</div></div>
+            <div class="eq-tile"><span class="eq-emoji">🥬</span><div class="eq-amount">11 cups</div><div class="eq-note">of raw kale</div></div>
+            <div class="eq-tile"><span class="eq-emoji">🍚</span><div class="eq-amount">16 cups</div><div class="eq-note">of white rice</div></div>
+        </div>
+
+        <p class="eq-group">🌱 6g plant protein is about…</p>
+        <div class="eq-grid">
+            <div class="eq-tile"><span class="eq-emoji">🥚</span><div class="eq-amount">1 egg</div><div class="eq-note">without the egg</div></div>
+            <div class="eq-tile"><span class="eq-emoji">🥜</span><div class="eq-amount">2 tbsp peanut butter</div><div class="eq-note">without the peanuts</div></div>
+            <div class="eq-tile"><span class="eq-emoji">🥗</span><div class="eq-amount">¾ cup quinoa</div><div class="eq-note">cooked</div></div>
+        </div>
+
+        <p class="eq-foot">Food values are approximate, from USDA FoodData Central. Comparisons use the current GÜTE Crunch panel (10g fiber, 6g protein per serving), which is preliminary and being recalculated.</p>
     </div>
 
     <!-- NUTRITION FACTS -->

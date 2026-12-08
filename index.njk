@@ -1,5 +1,5 @@
 ---
-title: GÜTE — Good Food. No Filler.
+title: GÜTE — Fiber You Can Taste
 description: "GÜTE Crunch — a gut-friendly dark-chocolate snack bar with 10g fiber, 6g plant protein, seven ancient grains and seeds, and real fruit. Gluten-free, vegan, and low-FODMAP."
 activePage: home
 permalink: /index.html
@@ -61,6 +61,17 @@ permalink: /index.html
         position: relative;
         animation: fadeUp 0.9s ease 0.2s both;
     }
+    .hero-tagline {
+        font-family: 'Cormorant Garamond', serif;
+        font-weight: 300;
+        font-size: clamp(1.9rem, 5vw, 3.4rem);
+        color: var(--parchment);
+        letter-spacing: 0.02em;
+        margin-top: 1.75rem;
+        position: relative;
+        animation: fadeUp 0.9s ease 0.15s both;
+    }
+    .hero-tagline em { font-style: italic; color: var(--berry-pink); }
     .hero-sub {
         font-family: 'Cormorant Garamond', serif;
         font-style: italic;
@@ -251,6 +262,7 @@ permalink: /index.html
 <section class="hero">
     <p class="hero-eyebrow">Est. 2026 — Small Batch — Artisanal</p>
     <h1 class="hero-title">G<span class="hero-umlaut">Ü</span>TE</h1>
+    <p class="hero-tagline">Fiber you can <em>taste.</em></p>
 
     <div class="hero-divider"></div>
     <p class="hero-sub">Built for people who flip it over.<br>Ancient grains. Real fruit. Dark chocolate.</p>
@@ -381,13 +393,28 @@ permalink: /index.html
     </div>
 </section>
 
+<!-- NEW FROM THE GÜTE KITCHEN -->
+<section class="pp-section">
+    <div class="pp-section-inner">
+        {% from "product-card.njk" import productCard %}
+        <p class="pp-eyebrow" style="color:var(--stamp);opacity:1;">New from the GÜTE kitchen</p>
+        <h2 class="pp-section-title">Same core.<br><em>New shapes.</em></h2>
+        <div class="pc-grid">
+            {% for p in products %}{% if p.status != "available" %}{{ productCard(p) }}{% endif %}{% endfor %}
+        </div>
+        <div class="pp-links" style="margin-top:2rem;">
+            <a href="/products.html" class="pp-link">See the whole lineup →</a>
+        </div>
+    </div>
+</section>
+
 <!-- FORM -->
 <section class="form-section" id="reserve">
     <div class="form-inner">
         <div class="reveal">
             <p class="form-eyebrow">Reserve / First Batch</p>
             <h2 class="form-title">Get in<br><em>early.</em></h2>
-            <p class="form-sub">GÜTE Crunch is in development. Join the waitlist — first access, farmers market locations, and your pre-order window before we go wide.</p>
+            <p class="form-sub">GÜTE Crunch, the new Gute Cookie and GÜTE Sticks are coming. Join the waitlist for first access, pop-up locations, and your pre-order window before we go wide.</p>
         </div>
         <form id="guteForm" class="reveal d1" novalidate>
             <div class="form-row">
@@ -403,11 +430,14 @@ permalink: /index.html
                 </div>
             </div>
             <div class="form-group">
-                <label>Which flavors interest you? <span style="opacity:0.4;font-size:0.5rem;">(select all that appeal)</span></label>
+                <label>What would you try? <span style="opacity:0.4;font-size:0.5rem;">(select all that appeal)</span></label>
                 <div class="radio-grid c3">
-                    <div class="ropt"><input type="checkbox" name="flavor" id="fl-lemon" value="Lemon"><label for="fl-lemon">Lemon</label></div>
-                    <div class="ropt"><input type="checkbox" name="flavor" id="fl-blueberry" value="Blueberry"><label for="fl-blueberry">Blueberry</label></div>
-                    <div class="ropt"><input type="checkbox" name="flavor" id="fl-cranberry" value="Cranberry"><label for="fl-cranberry">Cranberry</label></div>
+                    <div class="ropt"><input type="checkbox" name="flavor" id="fl-lemon" value="Crunch: Lemon"><label for="fl-lemon">Crunch<br><span style="font-size:0.5rem;opacity:0.55;">Lemon</span></label></div>
+                    <div class="ropt"><input type="checkbox" name="flavor" id="fl-blueberry" value="Crunch: Blueberry"><label for="fl-blueberry">Crunch<br><span style="font-size:0.5rem;opacity:0.55;">Blueberry</span></label></div>
+                    <div class="ropt"><input type="checkbox" name="flavor" id="fl-cranberry" value="Crunch: Cranberry"><label for="fl-cranberry">Crunch<br><span style="font-size:0.5rem;opacity:0.55;">Cranberry</span></label></div>
+                    <div class="ropt"><input type="checkbox" name="flavor" id="fl-ck-hemp" value="Cookie: Hemp + Poppy"><label for="fl-ck-hemp">Cookie<br><span style="font-size:0.5rem;opacity:0.55;">Hemp + Poppy</span></label></div>
+                    <div class="ropt"><input type="checkbox" name="flavor" id="fl-ck-pump" value="Cookie: Pumpkin + Sunflower"><label for="fl-ck-pump">Cookie<br><span style="font-size:0.5rem;opacity:0.55;">Pumpkin + Sunflower</span></label></div>
+                    <div class="ropt"><input type="checkbox" name="flavor" id="fl-sticks" value="Sticks"><label for="fl-sticks">GÜTE<br><span style="font-size:0.5rem;opacity:0.55;">Sticks</span></label></div>
                 </div>
             </div>
             <div class="form-group">
