@@ -15,3 +15,6 @@ node_modules/
 
 # Logs
 *.log
+
+# Raw phone photos (originals stay local; web versions go to images/products/)
+photos-inbox/

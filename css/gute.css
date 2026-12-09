@@ -243,6 +243,7 @@ footer {
 .pp-body-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
 .pp-visual { border-radius: 6px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--chocolate); box-shadow: 0 18px 50px rgba(22,10,4,0.18); }
 .pp-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pp-visual.is-photo { aspect-ratio: 3 / 4; background: var(--dark); }
 .pp-visual-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; background: radial-gradient(ellipse at 30% 70%, rgba(107,48,128,0.35), transparent 60%), radial-gradient(ellipse at 75% 25%, rgba(200,164,106,0.25), transparent 55%), var(--chocolate); }
 .pp-visual-placeholder .ph-name { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 300; color: var(--parchment); }
 .pp-visual-placeholder .ph-note { font-family: 'Courier Prime', monospace; font-size: 0.55rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--grain); opacity: 0.7; }
@@ -272,7 +273,7 @@ footer {
 .pc-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; text-decoration: none; color: inherit; transition: transform 0.25s, box-shadow 0.25s; }
 .pc-card:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(22,10,4,0.12); }
 .pc-visual { aspect-ratio: 16 / 10; background: var(--chocolate); }
-.pc-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pc-visual img { width: 100%; height: 100%; object-fit: cover; object-position: center 62%; display: block; }
 .pc-visual .pp-visual-placeholder .ph-name { font-size: 1.6rem; }
 .pc-body { padding: 1.4rem 1.5rem 1.6rem; display: flex; flex-direction: column; flex: 1; }
 .pc-name { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 400; color: var(--dark); line-height: 1.1; margin-bottom: 0.5rem; }

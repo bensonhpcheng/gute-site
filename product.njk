@@ -25,7 +25,7 @@ eleventyComputed:
 
 <section class="pp-body">
     <div class="pp-body-inner">
-        <div class="pp-visual reveal">
+        <div class="pp-visual reveal{% if product.image %} is-photo{% endif %}">
             {% if product.image %}
             <img src="{{ product.image }}" alt="{{ product.name }}">
             {% else %}

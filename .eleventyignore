@@ -16,5 +16,8 @@ docs/
 scripts/
 images/instagram/README.md
 
+# Raw photos (not site content)
+photos-inbox/
+
 # Server-side script + its docs — never published to the public site
 google-apps-script/

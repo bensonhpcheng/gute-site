@@ -4,6 +4,7 @@
   "description": "GUTE Food Co. — Good food. No filler.",
   "scripts": {
     "convert:heic": "npm install --no-save --no-package-lock heic-convert && node scripts/convert-heic.js",
+    "photos": "npm install --no-save --no-package-lock heic-convert sharp && node scripts/prep-photos.js",
     "build": "eleventy",
     "start": "eleventy --serve",
     "dev": "eleventy --serve --incremental",
