@@ -63,7 +63,7 @@ permalink: /index.html
     }
     .hero-tagline {
         font-family: 'Cormorant Garamond', serif;
-        font-weight: 300;
+        font-weight: 500;
         font-size: clamp(1.9rem, 5vw, 3.4rem);
         color: var(--parchment);
         letter-spacing: 0.02em;
@@ -75,6 +75,7 @@ permalink: /index.html
     .hero-sub {
         font-family: 'Cormorant Garamond', serif;
         font-style: italic;
+        font-weight: 500;
         font-size: clamp(1.1rem, 2.5vw, 1.5rem);
         color: var(--grain-light);
         position: relative;
@@ -202,9 +203,9 @@ permalink: /index.html
     .adot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
     .tier-card.main .adot { background: var(--berry-pink); }
     .tier-card.prem .adot { background: var(--date-warm); }
-    .atext { font-family: 'Courier Prime', monospace; font-size: 0.62rem; letter-spacing: 0.13em; text-transform: uppercase; }
-    .tier-card.main .atext { color: rgba(240,230,208,0.55); }
-    .tier-card.prem .atext { color: rgba(196,134,42,0.65); }
+    .atext { font-family: 'DM Sans', sans-serif; font-size: 0.92rem; line-height: 1.5; }
+    .tier-card.main .atext { color: rgba(240,230,208,0.85); }
+    .tier-card.prem .atext { color: rgba(232,212,168,0.9); }
 
     /* ─── FORM ─── */
     .form-section { background: var(--dark); padding: 8rem 3rem; }
@@ -275,34 +276,9 @@ permalink: /index.html
 <!-- MARQUEE -->
 <div class="banner-strip" aria-hidden="true">
     <div class="banner-inner">
-        <span class="banner-item">10g Fiber</span><span class="banner-item">•</span>
-        <span class="banner-item">6g Plant Protein</span><span class="banner-item">•</span>
-        <span class="banner-item">7 Ancient Grains &amp; Seeds</span><span class="banner-item">•</span>
-        <span class="banner-item">Real Blueberry</span><span class="banner-item">•</span>
-        <span class="banner-item">Gluten Free</span><span class="banner-item">•</span>
-        <span class="banner-item">Vegan</span><span class="banner-item">•</span>
-        <span class="banner-item">Low-FODMAP</span><span class="banner-item">•</span>
-        <span class="banner-item">GLP-1 Friendly</span><span class="banner-item">•</span>
-        <span class="banner-item">Keto Friendly</span><span class="banner-item">•</span>
-        <span class="banner-item">Baked Not Fried</span><span class="banner-item">•</span>
-        <span class="banner-item">No Artificial Anything</span><span class="banner-item">•</span>
-        <span class="banner-item">No Refined Sugar Option</span><span class="banner-item">•</span>
-        <span class="banner-item">Artisanal</span><span class="banner-item">•</span>
-        <span class="banner-item">Small Batch</span><span class="banner-item">•</span>
-        <span class="banner-item">10g Fiber</span><span class="banner-item">•</span>
-        <span class="banner-item">6g Plant Protein</span><span class="banner-item">•</span>
-        <span class="banner-item">7 Ancient Grains &amp; Seeds</span><span class="banner-item">•</span>
-        <span class="banner-item">Real Blueberry</span><span class="banner-item">•</span>
-        <span class="banner-item">Gluten Free</span><span class="banner-item">•</span>
-        <span class="banner-item">Vegan</span><span class="banner-item">•</span>
-        <span class="banner-item">Low-FODMAP</span><span class="banner-item">•</span>
-        <span class="banner-item">GLP-1 Friendly</span><span class="banner-item">•</span>
-        <span class="banner-item">Keto Friendly</span><span class="banner-item">•</span>
-        <span class="banner-item">Baked Not Fried</span><span class="banner-item">•</span>
-        <span class="banner-item">No Artificial Anything</span><span class="banner-item">•</span>
-        <span class="banner-item">No Refined Sugar Option</span><span class="banner-item">•</span>
-        <span class="banner-item">Artisanal</span><span class="banner-item">•</span>
-        <span class="banner-item">Small Batch</span><span class="banner-item">•</span>
+        {# Ingredient facts only (Dec 10 decision). Edit this list; it repeats twice for the loop. #}
+        {% set tickerFacts = ["7 ancient grains & seeds", "Pea + rice protein", "6 dietary fibers", "Real fruit", "Dark chocolate", "Baked, not fried", "Hand-stamped in New Jersey"] %}
+        {% for round in [1, 2] %}{% for fact in tickerFacts %}<span class="banner-item">{{ fact }}</span><span class="banner-item">•</span>{% endfor %}{% endfor %}
     </div>
 </div>
 
@@ -357,9 +333,9 @@ permalink: /index.html
         <div class="tiers-grid">
             <div class="tier-card main reveal">
                 <div class="tier-top">
-                    <span class="tier-pill">Belgium</span>
+                    <span class="tier-pill">Belgian</span>
                     <p class="tier-sku">GÜTE CRUNCH — R · LEM / BLU / CRN</p>
-                    <h3 class="tier-name">Belgium Dark<br><em>Chocolate</em></h3>
+                    <h3 class="tier-name">Belgian Dark<br><em>Chocolate</em></h3>
                     <p class="tier-oneliner">The everyday crunch. 72% Belgian dark chocolate over a fruit-dusted ancient grain core. Three flavors — Lemon, Blueberry, Cranberry. Cleaner than anything next to it.</p>
                 </div>
                 <div class="tier-bottom">
@@ -423,52 +399,22 @@ permalink: /index.html
             </div>
             <div class="form-group"><label for="email">Email Address</label><input type="email" id="email" name="email" placeholder="you@email.com" required></div>
             <div class="form-group">
-                <label>Chocolate variety?</label>
-                <div class="radio-grid c2">
-                    <div class="ropt"><input type="radio" name="variant" id="v-r" value="R — Belgium Dark Chocolate" checked><label for="v-r">Belgium<br><span style="font-size:0.5rem;opacity:0.55;">Dark Chocolate</span></label></div>
-                    <div class="ropt gold"><input type="radio" name="variant" id="v-d" value="D — Premium Date Sweetened"><label for="v-d">Premium<br><span style="font-size:0.5rem;opacity:0.55;">Date Sweetened</span></label></div>
+                <label>What would you try? <span class="form-optional">Optional, pick any</span></label>
+                <div class="radio-grid c3 try-grid">
+                    <div class="ropt"><input type="checkbox" name="flavor" id="fl-lemon" value="Crunch: Lemon"><label for="fl-lemon">Crunch · Lemon</label></div>
+                    <div class="ropt"><input type="checkbox" name="flavor" id="fl-blueberry" value="Crunch: Blueberry"><label for="fl-blueberry">Crunch · Blueberry</label></div>
+                    <div class="ropt"><input type="checkbox" name="flavor" id="fl-cranberry" value="Crunch: Cranberry"><label for="fl-cranberry">Crunch · Cranberry</label></div>
+                    <div class="ropt"><input type="checkbox" name="flavor" id="fl-ck-hemp" value="Cookie: Hemp + Poppy"><label for="fl-ck-hemp">Cookie · Hemp + Poppy</label></div>
+                    <div class="ropt"><input type="checkbox" name="flavor" id="fl-ck-pump" value="Cookie: Pumpkin + Sunflower"><label for="fl-ck-pump">Cookie · Pumpkin + Sunflower</label></div>
+                    <div class="ropt"><input type="checkbox" name="flavor" id="fl-sticks" value="Sticks"><label for="fl-sticks">Sticks</label></div>
                 </div>
             </div>
-            <div class="form-group">
-                <label>What would you try? <span style="opacity:0.4;font-size:0.5rem;">(select all that appeal)</span></label>
-                <div class="radio-grid c3">
-                    <div class="ropt"><input type="checkbox" name="flavor" id="fl-lemon" value="Crunch: Lemon"><label for="fl-lemon">Crunch<br><span style="font-size:0.5rem;opacity:0.55;">Lemon</span></label></div>
-                    <div class="ropt"><input type="checkbox" name="flavor" id="fl-blueberry" value="Crunch: Blueberry"><label for="fl-blueberry">Crunch<br><span style="font-size:0.5rem;opacity:0.55;">Blueberry</span></label></div>
-                    <div class="ropt"><input type="checkbox" name="flavor" id="fl-cranberry" value="Crunch: Cranberry"><label for="fl-cranberry">Crunch<br><span style="font-size:0.5rem;opacity:0.55;">Cranberry</span></label></div>
-                    <div class="ropt"><input type="checkbox" name="flavor" id="fl-ck-hemp" value="Cookie: Hemp + Poppy"><label for="fl-ck-hemp">Cookie<br><span style="font-size:0.5rem;opacity:0.55;">Hemp + Poppy</span></label></div>
-                    <div class="ropt"><input type="checkbox" name="flavor" id="fl-ck-pump" value="Cookie: Pumpkin + Sunflower"><label for="fl-ck-pump">Cookie<br><span style="font-size:0.5rem;opacity:0.55;">Pumpkin + Sunflower</span></label></div>
-                    <div class="ropt"><input type="checkbox" name="flavor" id="fl-sticks" value="Sticks"><label for="fl-sticks">GÜTE<br><span style="font-size:0.5rem;opacity:0.55;">Sticks</span></label></div>
-                </div>
-            </div>
-            <div class="form-group">
-                <label>Merch interest? <span style="opacity:0.4;font-size:0.5rem;">(select all that apply)</span></label>
-                <div class="radio-grid c3">
-                    <div class="ropt"><input type="checkbox" name="merch" id="m-hat-choc" value="Hat — Chocolate"><label for="m-hat-choc">Hat<br><span style="font-size:0.5rem;opacity:0.55;">Chocolate</span></label></div>
-                    <div class="ropt"><input type="checkbox" name="merch" id="m-hat-cream" value="Hat — Cream"><label for="m-hat-cream">Hat<br><span style="font-size:0.5rem;opacity:0.55;">Cream</span></label></div>
-                    <div class="ropt"><input type="checkbox" name="merch" id="m-hat-white" value="Hat — White"><label for="m-hat-white">Hat<br><span style="font-size:0.5rem;opacity:0.55;">White</span></label></div>
-                    <div class="ropt"><input type="checkbox" name="merch" id="m-tshirt" value="T-Shirt"><label for="m-tshirt">T-Shirt</label></div>
-                    <div class="ropt"><input type="checkbox" name="merch" id="m-sticker" value="Sticker"><label for="m-sticker">Sticker</label></div>
-                </div>
-            </div>
-            <div class="form-group">
-                <label>Would you pre-order?</label>
-                <div class="radio-grid c3">
-                    <div class="ropt"><input type="radio" name="preorder" id="p-yes" value="Yes" checked><label for="p-yes">Yes, definitely</label></div>
-                    <div class="ropt"><input type="radio" name="preorder" id="p-maybe" value="Maybe"><label for="p-maybe">Maybe</label></div>
-                    <div class="ropt"><input type="radio" name="preorder" id="p-browse" value="Just browsing"><label for="p-browse">Just browsing</label></div>
-                </div>
-            </div>
-            <div class="form-group">
-                <label for="source">How'd you find us?</label>
-                <select id="source" name="source">
-                    <option value="">Select one</option>
-                    <option value="Farmers Market">Farmers Market</option>
-                    <option value="Social Media">Social Media</option>
-                    <option value="Friend / Word of mouth">Friend / Word of mouth</option>
-                    <option value="Web Search">Web Search</option>
-                    <option value="Other">Other</option>
-                </select>
-            </div>
+            <input type="hidden" id="source" name="source" value="Waitlist">
+            <style>
+                .form-optional { font-family: 'DM Sans', sans-serif; text-transform: none; letter-spacing: 0; font-size: 0.78rem; opacity: 0.7; margin-left: 0.4rem; }
+                .try-grid .ropt label { font-family: 'DM Sans', sans-serif; font-size: 0.85rem; letter-spacing: 0; color: rgba(240,230,208,0.85); padding: 0.85rem 0.6rem; }
+                @media (max-width:560px) { .try-grid { grid-template-columns: 1fr 1fr !important; } }
+            </style>
             <button type="submit" class="submit-btn" id="submitBtn">Join the Waitlist →</button>
             <p class="form-note">No spam. Batch updates and your pre-order window only.</p>
         </form>
@@ -487,12 +433,12 @@ permalink: /index.html
     Until you add any, it falls back to the brand photos below.
     ──────────────────────────────────────────────────────────────── #}
 {% set igFallback = [
-    { img: "/images/pageHeaders/7435.jpg",            link: "https://www.instagram.com/gutefoods", alt: "GÜTE Crunch bar in the wild" },
-    { img: "/images/core-grains.jpg",                 link: "https://www.instagram.com/gutefoods", alt: "Ancient grains and seeds" },
-    { img: "/images/Panel/good-ingredients.png",      link: "https://www.instagram.com/gutefoods", alt: "Real, simple ingredients" },
-    { img: "/images/Panel/plant-protein.png",         link: "https://www.instagram.com/gutefoods", alt: "Plant protein blend" },
-    { img: "/images/Panel/freeze-dried-fruit.png",    link: "https://www.instagram.com/gutefoods", alt: "Real fruit powders" },
-    { img: "/images/Panel/good-gut.png",              link: "https://www.instagram.com/gutefoods", alt: "Built for your gut" }
+    { img: "/images/pageHeaders/7435.jpg",     link: "https://www.instagram.com/gutefoods", alt: "GÜTE Crunch bar in the wild" },
+    { img: "/images/products/img-8101.jpg",    link: "https://www.instagram.com/gutefoods", alt: "Gute Cookie 4-pack" },
+    { img: "/images/products/img-8104.jpg",    link: "https://www.instagram.com/gutefoods", alt: "GÜTE Sticks 6-pack" },
+    { img: "/images/core-grains.jpg",          link: "https://www.instagram.com/gutefoods", alt: "Ancient grains and seeds" },
+    { img: "/images/products/img-8100.jpg",    link: "https://www.instagram.com/gutefoods", alt: "Gute Cookie, Dec 5 batch" },
+    { img: "/images/products/img-8103.jpg",    link: "https://www.instagram.com/gutefoods", alt: "GÜTE Sticks, hemp and poppy" }
 ] %}
 {% set igPosts = instagram if instagram and instagram.length else igFallback %}
 <section class="social-band">

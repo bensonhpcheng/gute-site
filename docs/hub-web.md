@@ -31,6 +31,10 @@ Not published: `docs/` is in `.eleventyignore`.
   - Sticks: 3 pieces (36g), 170 cal, 6g fiber, 6g protein, 5g added sugar (dark chocolate). CONTAINS: SOY.
   - No servings-per-container on labels (pack sizes on site: cookie 4, sticks 6) — left off panels.
 
+- 2026-12-10 — Design Studio review applied (staging): ticker → ingredient facts only; waitlist cut to name/email/zip + optional "What would you try?" (source hidden = "Waitlist"); "Belgium Dark" → "Belgian Dark" on home; lineup bullets → DM Sans sentence case; hero tagline/sub weight 500; footer text 11–12px, 75–85% opacity; IG fallback tiles → Li's real photos; `npm run photos -- instagram` outputs to images/instagram/.
+- 2026-12-10 — Google Sheet "Waitlist" (1tM2ijmlkSNwzbySytGK9mFs1aWdkFCRh6SCKoiqpAEo): headers were shifted one column (no "Merch Interest" header since Aug). Rewrote A1:I1 to match the data; legacy columns marked "(legacy)". Code.gs COLUMNS updated to match. Live sheet has NO "Kit Sync" column → the Kit-forwarding Code.gs was never deployed to Apps Script.
+- Open: homepage block order (A designer / B product-first / C story-first shown); Function page merge vs park; main + second tagline; brand spelling "Gute Cookie" vs "GÜTE"; em-dash sweep; AI-feel template cleanup (italic headings, eyebrow labels); orphaned js/i18n*.js still in repo.
+
 ## Decisions
 - 2026-12-08 — Claims: Approved Claims list is not a blocker; keep claims, cover with a disclaimer (footer, site-wide).
 

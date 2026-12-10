@@ -23,17 +23,21 @@
 const SHEET_NAME = 'Waitlist';
 const SPREADSHEET_ID = '1tM2ijmlkSNwzbySytGK9mFs1aWdkFCRh6SCKoiqpAEo';
 
+// Column order is fixed — rows are appended positionally. Dec 2026: the
+// waitlist form was cut to name / email / zip + one optional "What would
+// you try?" question (sent as `flavors`). Columns marked (legacy) stay so
+// older rows keep lining up; new rows leave them blank.
 const COLUMNS = [
   'Timestamp',
   'First Name',
   'Email',
   'Zip Code',
-  'Chocolate Variety',
-  'Flavor Interest',
-  'Merch Interest',
-  'Pre-Order Intent',
+  'Chocolate Variety (legacy)',
+  'Product / Flavor Interest',
+  'Merch Interest (legacy)',
+  'Pre-Order Intent (legacy)',
   'How They Found Us',
-  'Kit Sync',            // NEW — records whether the Kit forward succeeded
+  'Kit Sync',            // records whether the Kit forward succeeded
 ];
 
 function doPost(e) {

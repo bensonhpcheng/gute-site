@@ -14,7 +14,9 @@ const path = require("path");
 
 const ROOT = path.join(__dirname, "..");
 const INBOX = path.join(ROOT, "photos-inbox");
-const OUT = path.join(ROOT, "images", "products");
+// Output folder: images/products by default, or pass a name:
+//   npm run photos -- instagram   → images/instagram/ (feeds the IG carousel)
+const OUT = path.join(ROOT, "images", process.argv[2] || "products");
 const MAX_W = 1600;
 
 (async () => {
@@ -53,11 +55,11 @@ const MAX_W = 1600;
         .jpeg({ quality: 80, mozjpeg: true })
         .toFile(outPath);
       const kb = Math.round(fs.statSync(outPath).size / 1024);
-      console.log(`[photos] ${file} -> images/products/${base}.jpg (${kb} KB)`);
+      console.log(`[photos] ${file} -> ${path.relative(ROOT, outPath)} (${kb} KB)`);
       done++;
     } catch (err) {
       console.error(`[photos] failed on ${file}: ${err.message}`);
     }
   }
-  console.log(`[photos] Done. ${done} new image(s) in images/products/.`);
+  console.log(`[photos] Done. ${done} new image(s) in ${path.relative(ROOT, OUT)}/.`);
 })();
