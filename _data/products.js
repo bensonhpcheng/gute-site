@@ -8,6 +8,9 @@
    status:  "available" | "new" | "coming"
    Claims:  keep numbers (fiber, protein, calories) OUT of a product
             until it has a calculated nutrition panel.
+   nutrition: one entry per panel (per flavor when they differ). Values
+            are copied verbatim from Li's labels — source JPGs live in
+            docs/nf/ (not published). Rendered by _includes/nfp.njk.
    ───────────────────────────────────────────────────────────── */
 module.exports = [
   {
@@ -74,7 +77,32 @@ module.exports = [
       { label: "Fats", detail: "Extra virgin olive oil and coconut oil." },
       { label: "Seeds", detail: "Hemp hearts and poppy seeds, or pumpkin and sunflower seeds." },
     ],
-    nfp: "Nutrition panel coming soon. We'll publish it once it's calculated for the final recipe.",
+    nutrition: [
+      {
+        label: "Hemp + Poppy",
+        source: "docs/nf/cookie-hemp-poppy-v1.jpg (Li, Dec 9, v1)",
+        servingSize: "1 cookie (28g)",
+        calories: 130,
+        fat: ["8g", "10%"], satFat: ["3g", "15%"], transFat: "0g",
+        cholesterol: ["0mg", "0%"], sodium: ["120mg", "5%"],
+        carbs: ["12g", "4%"], fiber: ["3g", "11%"], sugars: "4g", addedSugars: ["0g", "0%"],
+        protein: "4g",
+        vitaminD: ["0mcg", "0%"], calcium: ["28mg", "2%"], iron: ["1.0mg", "6%"], potassium: ["116mg", "2%"],
+        ingredients: "Date Powder, Olive Oil, Coconut Oil, Water, Oat Flour, Hemp Hearts, Pea Protein, Rice Protein, Oat Bran Fiber, Green Banana Flour, Millet Flour, Sorghum Flour, Quinoa Flour, Acacia Fiber, Soluble Tapioca Fiber, Teff Flour, Poppy Seeds, Flax Meal, Apple Fiber, Psyllium Husk, Baking Soda, Chia Flour, Salt, Baking Powder.",
+      },
+      {
+        label: "Pumpkin + Sunflower",
+        source: "docs/nf/cookie-pumpkin-sunflower-v1.jpg (Li, Dec 9, v1)",
+        servingSize: "1 cookie (28g)",
+        calories: 130,
+        fat: ["8g", "10%"], satFat: ["3g", "15%"], transFat: "0g",
+        cholesterol: ["0mg", "0%"], sodium: ["120mg", "5%"],
+        carbs: ["12g", "4%"], fiber: ["3g", "11%"], sugars: "4g", addedSugars: ["0g", "0%"],
+        protein: "4g",
+        vitaminD: ["0mcg", "0%"], calcium: ["17mg", "2%"], iron: ["1.0mg", "6%"], potassium: ["110mg", "2%"],
+        ingredients: "Date Powder, Olive Oil, Coconut Oil, Water, Oat Flour, Pea Protein, Rice Protein, Pumpkin Seeds, Sunflower Seeds, Oat Bran Fiber, Green Banana Flour, Millet Flour, Sorghum Flour, Quinoa Flour, Acacia Fiber, Soluble Tapioca Fiber, Teff Flour, Flax Meal, Apple Fiber, Psyllium Husk, Baking Soda, Chia Flour, Salt, Baking Powder.",
+      },
+    ],
     links: [{ href: "/ingredients.html", label: "Meet the core ingredients" }],
   },
   {
@@ -102,7 +130,21 @@ module.exports = [
       { label: "Coat", detail: "A thin layer of dark chocolate." },
       { label: "Topping", detail: "Hemp hearts and poppy seeds." },
     ],
-    nfp: "Nutrition panel coming soon.",
+    nutrition: [
+      {
+        label: "GÜTE Sticks",
+        source: "docs/nf/sticks-v1.jpg (Li, Dec 9, v1)",
+        servingSize: "3 pieces (36g)",
+        calories: 170,
+        fat: ["8.5g", "11%"], satFat: ["4.5g", "23%"], transFat: "0g",
+        cholesterol: ["0mg", "0%"], sodium: ["110mg", "5%"],
+        carbs: ["18g", "7%"], fiber: ["6g", "21%"], sugars: "5g", addedSugars: ["5g", "10%"],
+        protein: "6g",
+        vitaminD: ["0mcg", "0%"], calcium: ["29mg", "2%"], iron: ["3.0mg", "15%"], potassium: ["203mg", "4%"],
+        ingredients: "Dark Chocolate (Unsweetened Chocolate, Sugar, Cocoa Powder, Soy Lecithin [Emulsifier]), Oat Flour, Pea Protein, Rice Protein, Oat Bran Fiber, Green Banana Flour, Millet Flour, Quinoa Flour, Sorghum Flour, Acacia Fiber, Soluble Tapioca Fiber, Teff Flour, Hemp Hearts, Olive Oil, Flax Meal, Poppy Seeds, Psyllium Husk, Apple Fiber, Baking Soda, Chia Flour, Salt.",
+        contains: "Soy.",
+      },
+    ],
     links: [{ href: "/ingredients.html", label: "Meet the core ingredients" }],
   },
 ];

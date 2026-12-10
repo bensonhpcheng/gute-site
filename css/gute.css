@@ -262,6 +262,45 @@ footer {
 .pp-inside-row dt { font-family: 'Courier Prime', monospace; font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-soft); padding-top: 0.15rem; }
 .pp-inside-row dd { font-size: 0.9rem; color: var(--text-body); line-height: 1.6; }
 .pp-nfp { margin-top: 1.5rem; font-size: 0.8rem; color: var(--text-soft); background: rgba(200,164,106,0.1); border-left: 3px solid var(--grain); padding: 0.85rem 1rem; line-height: 1.6; }
+/* Nutrition Facts panel (shared: Ingredients page + product pages; markup in _includes/nfp.njk) */
+.nfp-label { max-width: 340px; background: #fff; color: #0a0a0a; border: 1px solid #0a0a0a; border-radius: 2px; padding: 0.55rem 0.95rem 0.9rem; font-family: 'DM Sans', Arial, sans-serif; line-height: 1.2; }
+.nfp-title { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; line-height: 0.95; padding-bottom: 0.2rem; border-bottom: 1px solid #0a0a0a; }
+.nfp-line { font-size: 0.74rem; padding: 0.12rem 0; }
+.nfp-serv { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.82rem; padding: 0.12rem 0; }
+.nfp-rule8 { height: 8px; background: #0a0a0a; margin: 0.2rem 0; }
+.nfp-cap { font-size: 0.66rem; font-weight: 700; padding-top: 0.15rem; }
+.nfp-cal { display: flex; justify-content: space-between; align-items: flex-end; font-weight: 800; border-bottom: 4px solid #0a0a0a; padding-bottom: 0.1rem; }
+.nfp-cal .l { font-size: 1rem; }
+.nfp-cal .n { font-size: 1.7rem; line-height: 1; }
+.nfp-dv { text-align: right; font-size: 0.68rem; font-weight: 700; padding: 0.2rem 0 0.1rem; }
+.nfp-row { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.73rem; padding: 0.14rem 0; border-top: 1px solid #0a0a0a; }
+.nfp-row .l { font-weight: 700; }
+.nfp-row .v { font-weight: 700; white-space: nowrap; }
+.nfp-row.i .l { font-weight: 400; padding-left: 1rem; }
+.nfp-row.i2 .l { font-weight: 400; padding-left: 2rem; }
+.nfp-row.micro .l { font-weight: 400; }
+.nfp-foot { font-size: 0.6rem; line-height: 1.45; color: #0a0a0a; padding-top: 0.45rem; border-top: 4px solid #0a0a0a; margin-top: 0.1rem; }
+.nfp-ingr { max-width: 340px; font-size: 0.72rem; color: var(--text-mid); line-height: 1.55; margin-top: 0.75rem; }
+.nfp-ingr strong { color: var(--dark); font-weight: 700; letter-spacing: 0.02em; }
+
+/* Product page NF block: radio toggle per flavor (up to 3 panels) */
+.pp-nf > input { position: absolute; opacity: 0; pointer-events: none; }
+.pp-nf-toggle { display: inline-flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+.pp-nf-toggle label { font-family: 'Courier Prime', monospace; font-size: 0.55rem; letter-spacing: 0.18em; text-transform: uppercase; padding: 0.55rem 1.1rem; border: 1px solid var(--border); border-radius: 2px; color: var(--text-soft); cursor: pointer; transition: all 0.18s; }
+.pp-nf-toggle label:hover { color: var(--dark); border-color: var(--text-ghost); }
+.pp-nf > input:nth-of-type(1):checked ~ .pp-nf-toggle label:nth-child(1),
+.pp-nf > input:nth-of-type(2):checked ~ .pp-nf-toggle label:nth-child(2),
+.pp-nf > input:nth-of-type(3):checked ~ .pp-nf-toggle label:nth-child(3) { border-color: var(--stamp); color: var(--dark); background: rgba(176,32,32,0.06); }
+.pp-nf > input:nth-of-type(1):focus-visible ~ .pp-nf-toggle label:nth-child(1),
+.pp-nf > input:nth-of-type(2):focus-visible ~ .pp-nf-toggle label:nth-child(2),
+.pp-nf > input:nth-of-type(3):focus-visible ~ .pp-nf-toggle label:nth-child(3) { outline: 2px solid var(--stamp); outline-offset: 2px; }
+.pp-nf > input ~ .pp-nf-panels .pp-nf-panel { display: none; }
+.pp-nf > input:nth-of-type(1):checked ~ .pp-nf-panels .pp-nf-panel:nth-child(1),
+.pp-nf > input:nth-of-type(2):checked ~ .pp-nf-panels .pp-nf-panel:nth-child(2),
+.pp-nf > input:nth-of-type(3):checked ~ .pp-nf-panels .pp-nf-panel:nth-child(3) { display: block; }
+.pp-nf .nfp-row .l { font-weight: 400; }
+.pp-nf .nfp-row .l b { font-weight: 700; }
+.pp-nf .nfp-row.micro .v { font-weight: 400; }
 .pp-links { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 2rem; align-items: center; }
 .pp-link { font-family: 'Courier Prime', monospace; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--dark); text-decoration: none; border-bottom: 1px solid rgba(22,10,4,0.3); padding-bottom: 2px; }
 .pp-link:hover { color: var(--stamp); border-color: var(--stamp); }

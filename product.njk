@@ -57,7 +57,23 @@ eleventyComputed:
                 {% endfor %}
             </dl>
 
+            {% if product.nutrition and product.nutrition.length %}
+            {% from "nfp.njk" import nfPanel %}
+            <p class="pp-h">Nutrition Facts</p>
+            <div class="pp-nf">
+                {% if product.nutrition.length > 1 %}
+                {% for n in product.nutrition %}<input type="radio" name="nf-{{ product.slug }}" id="nf-{{ product.slug }}-{{ loop.index }}"{% if loop.first %} checked{% endif %}>{% endfor %}
+                <div class="pp-nf-toggle">
+                    {% for n in product.nutrition %}<label for="nf-{{ product.slug }}-{{ loop.index }}">{{ n.label }}</label>{% endfor %}
+                </div>
+                {% endif %}
+                <div class="pp-nf-panels">
+                    {% for n in product.nutrition %}<div class="pp-nf-panel">{{ nfPanel(n) }}</div>{% endfor %}
+                </div>
+            </div>
+            {% elif product.nfp %}
             <p class="pp-nfp">{{ product.nfp }}</p>
+            {% endif %}
 
             <div class="pp-links">
                 <a href="/#reserve" class="pp-cta">{% if product.status == "available" %}Find us at a pop-up →{% else %}Get notified →{% endif %}</a>

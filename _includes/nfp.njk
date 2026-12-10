@@ -1,0 +1,31 @@
+{#- FDA-style Nutrition Facts panel, built from a `nutrition` entry in _data/products.js.
+    Usage: {% from "nfp.njk" import nfPanel %}{{ nfPanel(n) }} -#}
+{% macro nfPanel(n) %}
+<div class="nfp-label" role="table" aria-label="Nutrition Facts{% if n.label %}, {{ n.label }}{% endif %}">
+    <div class="nfp-title">Nutrition Facts</div>
+    {% if n.servingsPerContainer %}<div class="nfp-line">{{ n.servingsPerContainer }} servings per container</div>{% endif %}
+    <div class="nfp-serv"><span>Serving size</span><span>{{ n.servingSize }}</span></div>
+    <div class="nfp-rule8"></div>
+    <div class="nfp-cap">Amount per serving</div>
+    <div class="nfp-cal"><span class="l">Calories</span><span class="n">{{ n.calories }}</span></div>
+    <div class="nfp-dv">% Daily Value*</div>
+    <div class="nfp-row"><span class="l"><b>Total Fat</b> {{ n.fat[0] }}</span><span class="v">{{ n.fat[1] }}</span></div>
+    <div class="nfp-row i"><span class="l">Saturated Fat {{ n.satFat[0] }}</span><span class="v">{{ n.satFat[1] }}</span></div>
+    <div class="nfp-row i"><span class="l"><i>Trans</i> Fat {{ n.transFat }}</span><span class="v"></span></div>
+    <div class="nfp-row"><span class="l"><b>Cholesterol</b> {{ n.cholesterol[0] }}</span><span class="v">{{ n.cholesterol[1] }}</span></div>
+    <div class="nfp-row"><span class="l"><b>Sodium</b> {{ n.sodium[0] }}</span><span class="v">{{ n.sodium[1] }}</span></div>
+    <div class="nfp-row"><span class="l"><b>Total Carbohydrate</b> {{ n.carbs[0] }}</span><span class="v">{{ n.carbs[1] }}</span></div>
+    <div class="nfp-row i"><span class="l">Dietary Fiber {{ n.fiber[0] }}</span><span class="v">{{ n.fiber[1] }}</span></div>
+    <div class="nfp-row i"><span class="l">Total Sugars {{ n.sugars }}</span><span class="v"></span></div>
+    <div class="nfp-row i2"><span class="l">Includes {{ n.addedSugars[0] }} Added Sugars</span><span class="v">{{ n.addedSugars[1] }}</span></div>
+    <div class="nfp-row"><span class="l"><b>Protein</b> {{ n.protein }}</span><span class="v"></span></div>
+    <div class="nfp-rule8"></div>
+    <div class="nfp-row micro" style="border-top:none;"><span class="l">Vitamin D {{ n.vitaminD[0] }}</span><span class="v">{{ n.vitaminD[1] }}</span></div>
+    <div class="nfp-row micro"><span class="l">Calcium {{ n.calcium[0] }}</span><span class="v">{{ n.calcium[1] }}</span></div>
+    <div class="nfp-row micro"><span class="l">Iron {{ n.iron[0] }}</span><span class="v">{{ n.iron[1] }}</span></div>
+    <div class="nfp-row micro"><span class="l">Potassium {{ n.potassium[0] }}</span><span class="v">{{ n.potassium[1] }}</span></div>
+    <div class="nfp-foot">*The % Daily Value (DV) tells you how much a nutrient in a serving of food contributes to a daily diet. 2,000 calories a day is used for general nutrition advice.</div>
+</div>
+{% if n.ingredients %}<p class="nfp-ingr"><strong>Ingredients:</strong> {{ n.ingredients }}</p>{% endif %}
+{% if n.contains %}<p class="nfp-ingr"><strong>Contains:</strong> {{ n.contains }}</p>{% endif %}
+{% endmacro %}

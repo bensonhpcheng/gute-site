@@ -26,7 +26,10 @@ Not published: `docs/` is in `.eleventyignore`.
 - 2026-12-09 — Li's product photos found: Drive folder "Product Photo" (ID 14N4hdA_0Q53r2qJeH6yPA8p74b4Ezu4t), 8 HEIC (IMG_8100–8107, Dec 9). Added `npm run photos` (scripts/prep-photos.js): photos-inbox/ (git-ignored) → images/products/*.jpg, 1600px, q80. Waiting on Benson to download + run; then map photos to products in `_data/products.js`. Benson placed the HEICs in images/productPics/ (would be published + committed raw) — asked to move them to photos-inbox/ before running.
 
 - 2026-12-09 — Photos converted to images/products/img-8100…8107.jpg. Cookie (Dec 5 batch): 8100, 8101, 8102, 8106, 8107 → main 8106. Sticks (Nov 22 batch): 8103, 8104, 8105 → main 8105. No Crunch photo in set. Sticks photos show hemp hearts + poppy seed topping → added to Sticks page. Product page photo frame now 3:4 portrait; card crops favor the bag contents.
-- Pending: Li's nutrition facts (NFs) arriving in Drive tonight (Dec 9) → update panels/claims when they land.
+- 2026-12-09 — Li's NFs landed (v1, 3 labels): Cookie Hemp+Poppy, Cookie Pumpkin+Sunflower, Sticks. Source JPGs moved images/NF/ → docs/nf/ (unpublished). Data in `_data/products.js` `nutrition[]`; rendered as HTML FDA panels by `_includes/nfp.njk` on product pages (flavor toggle on Cookie), with ingredient list + Contains line. Shared panel CSS moved from ingredients.njk to gute.css.
+  - Cookie: 1 cookie (28g), 130 cal, 3g fiber, 4g protein, 0g added sugar. Flavors differ only in calcium/potassium.
+  - Sticks: 3 pieces (36g), 170 cal, 6g fiber, 6g protein, 5g added sugar (dark chocolate). CONTAINS: SOY.
+  - No servings-per-container on labels (pack sizes on site: cookie 4, sticks 6) — left off panels.
 
 ## Decisions
 - 2026-12-08 — Claims: Approved Claims list is not a blocker; keep claims, cover with a disclaimer (footer, site-wide).
