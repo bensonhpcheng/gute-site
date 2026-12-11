@@ -17,7 +17,7 @@ module.exports = [
     slug: "crunch",
     name: "GÜTE Crunch",
     status: "available",
-    statusLabel: "At our pop-ups",
+    statusLabel: "Order now",
     pack: "2 sticks per pack",
     tagline: "Ancient-grain core. Fruit dusting. Dark chocolate shell.",
     metaDescription:
@@ -108,8 +108,8 @@ module.exports = [
   {
     slug: "sticks",
     name: "GÜTE Sticks",          // working name — not final
-    status: "coming",
-    statusLabel: "Coming soon",
+    status: "new",
+    statusLabel: "New",
     pack: "6 sticks per pack",
     tagline: "The Crunch core, thinner and toastier, with a light chocolate coat.",
     metaDescription:

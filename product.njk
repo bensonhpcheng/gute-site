@@ -76,7 +76,7 @@ eleventyComputed:
             {% endif %}
 
             <div class="pp-links">
-                <a href="/#reserve" class="pp-cta">{% if product.status == "available" %}Find us at a pop-up →{% else %}Get notified →{% endif %}</a>
+                <a href="/#order" class="pp-cta">Order now →</a>
                 {% for l in product.links %}<a href="{{ l.href }}" class="pp-link">{{ l.label }}</a>{% endfor %}
             </div>
         </div>

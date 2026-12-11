@@ -35,6 +35,12 @@ Not published: `docs/` is in `.eleventyignore`.
 - 2026-12-10 — Google Sheet "Waitlist" (1tM2ijmlkSNwzbySytGK9mFs1aWdkFCRh6SCKoiqpAEo): headers were shifted one column (no "Merch Interest" header since Aug). Rewrote A1:I1 to match the data; legacy columns marked "(legacy)". Code.gs COLUMNS updated to match. Live sheet has NO "Kit Sync" column → the Kit-forwarding Code.gs was never deployed to Apps Script.
 - Open: homepage block order (A designer / B product-first / C story-first shown); Function page merge vs park; main + second tagline; brand spelling "Gute Cookie" vs "GÜTE"; em-dash sweep; AI-feel template cleanup (italic headings, eyebrow labels); orphaned js/i18n*.js still in repo.
 
+- 2026-12-11 — Order Now flow requested (replaces pre-order). Inputs: products Crunch Belgian, Gute Cookie, Sticks, Holiday box; prices from Strategist Dec 10 rec ($5 / $8 / $7 / $34, test-dependent); selected NJ counties (TBD which); 48h unpaid hold; weekly cap (number TBD); Venmo @gutefoods, Zelle contact@thegutecompany.com / 732-319-2899; hand delivery within 2 weeks of payment. Mockup delivered (outputs/order-flow-mockup.html): form → on-screen order # + Venmo/Zelle → email → Apps Script Orders tab, mark Paid → auto "payment received" email, 48h auto-release. Waiting on pick + open inputs.
+
+- 2026-12-11 — Order Now built (staging), mockup approved. Homepage #order section (replaces pre-order/waitlist; #reserve anchor kept; waitlist now only for out-of-area/cap-full), `_data/shop.js` (items, prices, counties, payment), `js/order.js` (steppers, validation, text/plain POST for readable JSON, staging → fake GUTE-TEST), Code.gs rewrite (action:"order" → validate, server-side pricing, LockService, weekly cap by week key, ORDER_SEQ → GUTE-1001+, Orders tab w/ Status dropdown, confirmation + team alert emails via MailApp, installable onEdit Paid → paid email + deliver-by, hourly releaseUnpaid after 48h). google-apps-script/ORDERS_SETUP.md. All CTAs → "Order now →" /#order; Sticks status → New.
+- Placeholders to confirm: counties (Essex, Hudson, Passaic, Morris, Union), WEEKLY_CAP 40 packs (box = 6), prices $5/$8/$7/$34, free delivery. Live form needs Code.gs pasted + installTriggers + new deployment version BEFORE staging→main.
+- Note: ingredients.njk was modified on disk by another session during this task.
+
 ## Decisions
 - 2026-12-08 — Claims: Approved Claims list is not a blocker; keep claims, cover with a disclaimer (footer, site-wide).
 

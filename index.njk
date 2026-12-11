@@ -384,15 +384,106 @@ permalink: /index.html
     </div>
 </section>
 
-<!-- FORM -->
-<section class="form-section" id="reserve">
+<!-- ORDER NOW (settings: _data/shop.js · backend: google-apps-script/Code.gs) -->
+<section class="form-section" id="order">
+    <span id="reserve" aria-hidden="true"></span>
+    <style>
+        .ord-badge { display: inline-block; font-size: 0.8rem; color: var(--grain); background: rgba(200,164,106,0.14); border: 1px solid rgba(200,164,106,0.4); border-radius: 999px; padding: 0.3rem 0.85rem; margin-bottom: 1.1rem; }
+        .ord-items { margin: 0.5rem 0 1.75rem; }
+        .ord-item { display: flex; align-items: center; gap: 0.9rem; padding: 0.9rem 0; border-top: 1px solid rgba(240,230,208,0.12); }
+        .ord-item:last-child { border-bottom: 1px solid rgba(240,230,208,0.12); }
+        .ord-thumb { width: 56px; height: 56px; border-radius: 8px; object-fit: cover; background: #3A1A0C; flex-shrink: 0; }
+        .ord-info { flex: 1; min-width: 0; }
+        .ord-info b { display: block; font-size: 1rem; font-weight: 500; color: var(--parchment); }
+        .ord-info span { font-size: 0.82rem; color: rgba(240,230,208,0.7); }
+        .ord-price { font-size: 0.85rem; color: var(--grain); }
+        .ord-qty { display: flex; align-items: center; border: 1px solid rgba(240,230,208,0.25); border-radius: 8px; }
+        .ord-qty button { background: none; border: 0; color: var(--parchment); width: 34px; height: 36px; font-size: 1.1rem; cursor: pointer; }
+        .ord-qty output { width: 24px; text-align: center; color: var(--parchment); font-size: 0.95rem; }
+        .ord-line { width: 48px; text-align: right; color: var(--parchment); font-size: 0.95rem; }
+        .form-section .form-group label { font-family: 'DM Sans', sans-serif; font-size: 0.85rem; letter-spacing: 0; text-transform: none; color: rgba(240,230,208,0.8); }
+        .ord-total { display: flex; justify-content: space-between; align-items: baseline; margin: 1.5rem 0 0; color: var(--parchment); font-size: 1.05rem; }
+        .ord-total b { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 500; }
+        .ord-fine { font-size: 0.82rem; color: rgba(240,230,208,0.7); line-height: 1.6; margin-top: 0.9rem; text-align: center; }
+        .ord-err { display: none; margin-top: 1rem; font-size: 0.88rem; line-height: 1.5; color: #F3C6D8; background: rgba(194,96,144,0.14); border: 1px solid rgba(194,96,144,0.45); border-radius: 8px; padding: 0.75rem 0.9rem; }
+        .ord-err.on { display: block; }
+        .ord-link { background: none; border: 0; color: var(--grain); text-decoration: underline; cursor: pointer; font-size: 0.85rem; padding: 0; }
+        #orderDone { display: none; background: var(--cream); color: var(--text-body); border-radius: 12px; padding: 2rem 1.6rem; }
+        #orderDone.on { display: block; }
+        .od-check { width: 48px; height: 48px; border-radius: 50%; background: #2A5C3A; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 0.8rem; }
+        .od-title { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 500; color: var(--dark); }
+        .od-num { display: inline-block; font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 1.4rem; letter-spacing: 0.08em; color: var(--stamp); border: 2px dashed var(--stamp); border-radius: 6px; padding: 0.35rem 0.8rem; margin: 0.8rem 0; }
+        #orderDone p { font-size: 0.95rem; line-height: 1.65; margin-bottom: 0.7rem; }
+        .od-venmo { display: block; text-align: center; background: #3D95CE; color: #fff; text-decoration: none; font-weight: 600; border-radius: 10px; padding: 0.95rem; margin: 1rem 0 0.6rem; }
+        .od-zelle { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 0.85rem 1rem; font-size: 0.9rem; line-height: 1.55; }
+        .od-steps { list-style: none; border-top: 1px solid var(--border); margin-top: 1.1rem; padding-top: 0.8rem; }
+        .od-steps li { font-size: 0.9rem; padding: 0.3rem 0; display: flex; gap: 0.7rem; }
+        .od-steps li span { font-family: 'Courier Prime', monospace; font-weight: 700; color: var(--stamp); }
+        #waitlistBlock { display: none; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid rgba(240,230,208,0.15); }
+        #waitlistBlock.on { display: block; }
+        @media (max-width:560px) { .ord-line { display: none; } .ord-thumb { width: 46px; height: 46px; } }
+    </style>
     <div class="form-inner">
         <div class="reveal">
-            <p class="form-eyebrow">Reserve / First Batch</p>
-            <h2 class="form-title">Get in<br><em>early.</em></h2>
-            <p class="form-sub">GÜTE Crunch, the new Gute Cookie and GÜTE Sticks are coming. Join the waitlist for first access, pop-up locations, and your pre-order window before we go wide.</p>
+            <span class="ord-badge">Limited launch · hand-delivered in NJ</span>
+            <h2 class="form-title">Order <em>now.</em></h2>
+            <p class="form-sub">Small batches, baked to order. We hand-deliver within 2 weeks of payment to {{ shop.counties | join(", ") }} counties.</p>
         </div>
-        <form id="guteForm" class="reveal d1" novalidate>
+
+        <form id="orderForm" class="reveal d1" novalidate data-endpoint="{{ shop.endpoint }}" data-hold="{{ shop.holdHours }}" data-venmo="{{ shop.venmo }}" data-zelle="{{ shop.zelle }}">
+            <div class="ord-items">
+                {% for it in shop.items %}
+                <div class="ord-item" data-sku="{{ it.sku }}" data-price="{{ it.price }}">
+                    {% if it.image %}<img class="ord-thumb" src="{{ it.image }}" alt="" loading="lazy">{% else %}<div class="ord-thumb"></div>{% endif %}
+                    <div class="ord-info"><b>{{ it.name }}</b><span>{{ it.detail }}</span> <span class="ord-price">· ${{ it.price }}</span></div>
+                    <div class="ord-qty"><button type="button" data-step="-1" aria-label="Fewer {{ it.name }}">−</button><output>0</output><button type="button" data-step="1" aria-label="More {{ it.name }}">+</button></div>
+                    <div class="ord-line">$0</div>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label for="oName">First &amp; last name</label><input type="text" id="oName" autocomplete="name" required></div>
+                <div class="form-group"><label for="oPhone">Phone (for delivery texts)</label><input type="tel" id="oPhone" autocomplete="tel" required></div>
+            </div>
+            <div class="form-group"><label for="oEmail">Email</label><input type="email" id="oEmail" autocomplete="email" required></div>
+            <div class="form-group"><label for="oAddress">Delivery address</label><input type="text" id="oAddress" autocomplete="street-address" placeholder="Street, town" required></div>
+            <div class="form-row">
+                <div class="form-group"><label for="oCounty">County</label>
+                    <select id="oCounty" required>
+                        <option value="">Select</option>
+                        {% for c in shop.counties %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+                        <option value="__other">Somewhere else</option>
+                    </select>
+                </div>
+                <div class="form-group"><label for="oZip">Zip</label><input type="text" id="oZip" inputmode="numeric" maxlength="5" autocomplete="postal-code" required></div>
+            </div>
+            <div class="form-group"><label for="oNotes">Flavor picks or notes (optional)</label><input type="text" id="oNotes" placeholder="e.g. Crunch: 1 blueberry, 1 lemon"></div>
+            <div class="ord-total"><span>Total</span><b id="oTotal">$0</b></div>
+            <button type="submit" class="submit-btn" id="orderBtn">Place order →</button>
+            <p class="ord-fine">Pay by Venmo or Zelle within {{ shop.holdHours }} hours. No payment is taken on this site.<br>
+                Outside our area? <button type="button" class="ord-link" data-show-waitlist>Join the waitlist</button></p>
+            <div class="ord-err" id="orderErr" role="alert"></div>
+        </form>
+
+        <div id="orderDone" aria-live="polite">
+            <div class="od-check">✓</div>
+            <h3 class="od-title">Order received.</h3>
+            <div class="od-num" data-od="num">GUTE-0000</div>
+            <p>Total <b data-od="total">$0</b>. Pay by <b data-od="payby">—</b> and put <b data-od="num2">GUTE-0000</b> in the payment note.</p>
+            <a class="od-venmo" data-od="venmo" href="#" target="_blank" rel="noopener">Pay with Venmo @{{ shop.venmo }} →</a>
+            <div class="od-zelle"><b style="color:#6D1ED4">Zelle</b> to {{ shop.zelle }}<br><span style="color:var(--text-soft)">Memo: <span data-od="num3">GUTE-0000</span></span></div>
+            <ul class="od-steps">
+                <li><span>01</span>We confirm your payment by email.</li>
+                <li><span>02</span>We bake your batch.</li>
+                <li><span>03</span>Hand-delivered within 2 weeks. We'll text to set a time.</li>
+            </ul>
+            <p style="font-size:0.85rem;color:var(--text-soft);margin-top:0.8rem;">A copy is on its way to your inbox.</p>
+        </div>
+
+        <div id="waitlistBlock">
+            <h3 class="form-title" style="font-size:2rem;">Not in your area <em>yet.</em></h3>
+            <p class="form-sub" style="margin-bottom:1.5rem;">We're NJ-only for now. Leave your details and we'll tell you when we can reach you.</p>
+        <form id="guteForm" novalidate>
             <div class="form-row">
                 <div class="form-group"><label for="fname">First Name</label><input type="text" id="fname" name="fname" placeholder="Your name" required></div>
                 <div class="form-group"><label for="zip">Zip Code</label><input type="text" id="zip" name="zip" placeholder="10001" maxlength="5" inputmode="numeric"></div>
@@ -416,14 +507,16 @@ permalink: /index.html
                 @media (max-width:560px) { .try-grid { grid-template-columns: 1fr 1fr !important; } }
             </style>
             <button type="submit" class="submit-btn" id="submitBtn">Join the Waitlist →</button>
-            <p class="form-note">No spam. Batch updates and your pre-order window only.</p>
+            <p class="form-note">No spam. Launch news only.</p>
         </form>
         <div id="successState">
-            <p class="success-stamp">CONFIRMED — YOU'RE ON THE LIST</p>
+            <p class="success-stamp">You're on the list</p>
             <h3 class="success-title">Good things coming.</h3>
-            <p class="success-body">Batch updates, farmers market locations, and your pre-order window — we'll be in touch. Tell a friend who reads labels.</p>
+            <p class="success-body">We'll email you when GÜTE reaches your area. Tell a friend who reads labels.</p>
+        </div>
         </div>
     </div>
+    <script src="/js/order.js?v={{ build.version }}" defer></script>
 </section>
 
 <!-- FOLLOW ALONG / INSTAGRAM -->
