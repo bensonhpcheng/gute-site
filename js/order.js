@@ -110,7 +110,9 @@
     }
     btn.disabled = false; btn.textContent = "Place order →";
 
-    if (res.status === "ok") return showDone(res);
+    // Require an order number: the old waitlist-only backend also answers
+    // { status: "ok" }, and that must never look like a placed order.
+    if (res.status === "ok" && res.orderId) return showDone(res);
     if (res.status === "out_of_area" || res.status === "cap_full") return showErr(res.message, true);
     if (res.status === "invalid") return showErr(res.message || "Please check the form.");
     showErr("Something went wrong placing your order. Please try again, or email contact@thegutecompany.com.");
