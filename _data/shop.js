@@ -11,8 +11,8 @@ module.exports = {
   // sku must match ITEMS keys in Code.gs
   items: [
     { sku: "crunch", name: "GÜTE Crunch · Belgian", detail: "2 sticks · Lemon, Blueberry or Cranberry", price: 5,  image: "/images/pageHeaders/7435.jpg" },
-    { sku: "cookie", name: "Gute Cookie",           detail: "4-pack · Hemp + Poppy or Pumpkin + Sunflower", price: 8, image: "/images/products/img-8106.jpg" },
-    { sku: "sticks", name: "Sticks",                detail: "6-pack · hemp + poppy topping", price: 7,  image: "/images/products/img-8105.jpg" },
+    { sku: "cookie", name: "Gute Cookie",           detail: "4-pack · Hemp + Poppy or Pumpkin + Sunflower", price: 8, image: "/images/products/cookie-enhanced-v1.jpg" },
+    { sku: "sticks", name: "Sticks",                detail: "6-pack · hemp + poppy topping", price: 7,  image: "/images/products/sticks-enhanced-v1.jpg" },
     { sku: "box",    name: "Holiday box",           detail: "12 sticks · gift-ready", price: 34, image: "" },
   ],
 

@@ -59,7 +59,7 @@ module.exports = [
       "Gute Cookie: the GÜTE ancient-grain, six-fiber core baked into a seeded cookie, sweetened only with dates. Two flavors.",
     summary:
       "Same ancient-grain core as GÜTE Crunch, with pea and rice protein and all six fibers, baked into a cookie with olive oil and coconut oil. The only sweetener is date powder. Topped with seeds, in two flavors.",
-    image: "/images/products/img-8106.jpg",   // Li, Dec 5 batch (alts: img-8100/8101/8102/8107)
+    image: "/images/products/cookie-enhanced-v1.jpg",   // glare-free edit of img-8106 (Li, Dec 5; alts: img-8100/8101/8102/8107)
     flavors: [
       { name: "Hemp + Poppy", note: "Hemp hearts and poppy seeds" },
       { name: "Pumpkin + Sunflower", note: "Pumpkin and sunflower seeds" },
@@ -116,7 +116,7 @@ module.exports = [
       "GÜTE Sticks: the GÜTE Crunch core in a thinner, toasty stick with a light dark-chocolate coating. Six per pack.",
     summary:
       "The GÜTE Crunch core, shaped thinner and baked for a toasty, nutty flavor, with a lighter coat of dark chocolate and a crunchy topping of hemp hearts and poppy seeds. There are no peanuts or tree nuts in the recipe.",
-    image: "/images/products/img-8105.jpg",   // Li, Nov 22 batch (alts: img-8103/8104)
+    image: "/images/products/sticks-enhanced-v1.jpg",   // glare-free edit of img-8105 (Li, Nov 22; alts: img-8103/8104)
     flavors: [],
     highlights: [
       "Same core as GÜTE Crunch",
