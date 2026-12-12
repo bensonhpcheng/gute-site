@@ -526,14 +526,14 @@ permalink: /index.html
     Until you add any, it falls back to the brand photos below.
     ──────────────────────────────────────────────────────────────── #}
 {% set igFallback = [
-    { img: "/images/pageHeaders/7435.jpg",     link: "https://www.instagram.com/gutefoods", alt: "GÜTE Crunch bar in the wild" },
-    { img: "/images/products/img-8101.jpg",    link: "https://www.instagram.com/gutefoods", alt: "Gute Cookie 4-pack" },
-    { img: "/images/products/img-8104.jpg",    link: "https://www.instagram.com/gutefoods", alt: "GÜTE Sticks 6-pack" },
-    { img: "/images/core-grains.jpg",          link: "https://www.instagram.com/gutefoods", alt: "Ancient grains and seeds" },
-    { img: "/images/products/img-8100.jpg",    link: "https://www.instagram.com/gutefoods", alt: "Gute Cookie, Dec 5 batch" },
-    { img: "/images/products/img-8103.jpg",    link: "https://www.instagram.com/gutefoods", alt: "GÜTE Sticks, hemp and poppy" }
+    { img: "/images/pageHeaders/7435.jpg",              link: "https://www.instagram.com/gutefoods", alt: "GÜTE Crunch bar in the wild" },
+    { img: "/images/products/cookie-enhanced-v1.jpg",   link: "https://www.instagram.com/gutefoods", alt: "Gute Cookie 4-pack" },
+    { img: "/images/core-grains.jpg",                   link: "https://www.instagram.com/gutefoods", alt: "Ancient grains and seeds" },
+    { img: "/images/products/sticks-enhanced-v1.jpg",   link: "https://www.instagram.com/gutefoods", alt: "GÜTE Sticks 6-pack, hemp and poppy" },
+    { img: "/images/pageHeaders/gute-seal.jpg",         link: "https://www.instagram.com/gutefoods", alt: "GÜTE seal: good for your gut, good for our planet" }
 ] %}
 {% set igPosts = instagram if instagram and instagram.length else igFallback %}
+{% set igReps = (12 / igPosts.length) | round(0, "ceil") %}{# each loop half needs 12+ tiles to stay wider than the widest screens #}
 <section class="social-band">
     <div class="social-band-inner">
         <p class="social-eyebrow">Follow along</p>
@@ -552,15 +552,15 @@ permalink: /index.html
                 </span>
             </a>
             {% endfor %}
-            {# duplicate set for a seamless infinite loop #}
-            {% for post in igPosts %}
+            {# hidden copies: pad the first half (if short), then a full second half for a seamless loop #}
+            {% for rep in range(1, igReps * 2) %}{% for post in igPosts %}
             <a class="ig-item" role="listitem" href="{{ post.link }}" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
                 <img src="{{ post.img }}" alt="" loading="lazy">
                 <span class="ig-item-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg>
                 </span>
             </a>
-            {% endfor %}
+            {% endfor %}{% endfor %}
         </div>
     </div>
 

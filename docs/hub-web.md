@@ -49,3 +49,26 @@ Not published: `docs/` is in `.eleventyignore`.
 2. COGS (Low FODMAP Blueberry Regular Chocolate, Dec 3): serving 45.2 g vs site ~42 g; fiber estimate ~6–7 g vs 10 g; NFP needs recalculation; Quinoa row names amaranth product; no lemon/cranberry tabs.
 3. New SKUs: Sticks name (Content Studio); cookie/sticks NFP; Claude Design mockups for product pages (built before mockup rule).
 4. Photos: cookie, sticks, apple-fiber.jpg (from Li).
+
+- 2026-12-12 — Order backend live: Code.gs pasted, installTriggers run, deployment updated (same URL). Endpoint answers "GÜTE endpoint is live."; testOrder confirmation email received. Counties + WEEKLY_CAP still placeholders.
+- 2026-12-12 — Glare-free product photos (Drive "Product Photo": Gute-Cookie_/GUTE-Sticks_product-photo_enhanced_v1.jpg) → images/products/cookie-enhanced-v1.jpg, sticks-enhanced-v1.jpg. Used on product pages, order form, and home IG carousel fallback (+ gute-seal.jpg). Old glare shots img-8100…8107 removed from the site (originals stay in Drive).
+
+## Future web dev options (parked, Dec 12 — not scheduled)
+
+### Internal order notifications (push to Benson's + Li's iPhones)
+Hook point: `sendTeamAlert()` in Code.gs (~10 lines via UrlFetchApp). Keep push text minimal: order #, total, county — no names/addresses.
+- **Pushover** (recommended) — $5 one-time per user (iOS); private, delivery group for both, custom sounds, Time-Sensitive (breaks through Focus), emergency priority that repeats until acknowledged.
+- **ntfy** — free, 5-minute setup; both subscribe to one topic in the iOS app. Public server: anyone who guesses the topic can read it → long random topic + minimal text.
+- **Telegram group bot** — free; shared thread for "I've got this one"; could later accept `/paid 1042` to update the sheet.
+- **Email baseline** — add Li to `NOTIFY_TO`; VIP / high-priority notifications in iOS Mail or Gmail.
+- Skip: Twilio SMS (US A2P 10DLC registration, per-message cost), iMessage (no API), Sheets change notifications (slow, email-based).
+- Events worth a push: new order; unpaid at 24h (nudge); order released; weekly cap at 80% / low stock; optional "marked Paid by X" so payments aren't chased twice.
+
+### Sales / inventory on the same Sheet + Apps Script workflow
+- **Inventory tab** — on-hand per SKU, reorder point, batch dates. Under the existing order lock: reserve stock on order, return it on Released, deduct for good on Delivered.
+- **Live stock on the site** — site fetches stock from the script; "Sold out" / "3 left" per item; replaces the fixed WEEKLY_CAP.
+- **Batches tab** — bake date, yield, best-by → traceability (cottage food) and oldest-batch-first fulfilment.
+- **Weekly digest** — Monday time trigger: units by product, revenue, unpaid, low stock.
+- **Pop-up sales** — phone form / tab that deducts from the same stock.
+- Limits: MailApp ~100 emails/day, manual Venmo/Zelle matching, no cards, concurrent sheet edits. Rough trigger to move to Square/Shopify (keep the Sheet for reporting): ~50+ orders/week, or card payments / shipping.
+- Suggested first step when ready: Inventory tab + "Sold out" display.
