@@ -24,7 +24,13 @@ module.exports = [
       "GÜTE Crunch: an ancient-grain, six-fiber core dusted with fruit and enrobed in dark chocolate. Two chocolates, three flavors.",
     summary:
       "The original. A baked ancient-grain core with pea and rice protein and six dietary fibers, dusted with fruit powder and enrobed in dark chocolate. Choose 72% Belgian dark or 70% Just Date dark chocolate.",
-    image: "/images/pageHeaders/7435.jpg",
+    image: "/images/products/crunch-cross-section.jpg",   // Dec 2026 shoot: bitten bar showing the fruit-dusted core
+    gallery: [
+      { src: "/images/products/crunch-cross-section.jpg", alt: "GÜTE Crunch broken open, showing the fruit-dusted ancient-grain core" },
+      { src: "/images/products/crunch-wood.jpg",          alt: "A GÜTE Crunch bar in its dark chocolate shell" },
+      { src: "/images/products/crunch-pair.jpg",          alt: "Two GÜTE Crunch sticks, one pack" },
+      { src: "/images/products/crunch-foil.jpg",          alt: "GÜTE Crunch unwrapped from its foil" },
+    ],
     flavors: [
       { name: "Lemon", note: "Dehydrated lemon juice" },
       { name: "Blueberry", note: "Freeze-dried blueberry" },

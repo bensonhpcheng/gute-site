@@ -373,10 +373,10 @@ permalink: /index.html
 <section class="pp-section">
     <div class="pp-section-inner">
         {% from "product-card.njk" import productCard %}
-        <p class="pp-eyebrow" style="color:var(--stamp);opacity:1;">New from the GÜTE kitchen</p>
+        <p class="pp-eyebrow" style="color:var(--stamp);opacity:1;">From the GÜTE kitchen</p>
         <h2 class="pp-section-title">Same core.<br><em>New shapes.</em></h2>
         <div class="pc-grid">
-            {% for p in products %}{% if p.status != "available" %}{{ productCard(p) }}{% endif %}{% endfor %}
+            {% for p in products %}{{ productCard(p) }}{% endfor %}
         </div>
         <div class="pp-links" style="margin-top:2rem;">
             <a href="/products.html" class="pp-link">See the whole lineup →</a>
@@ -528,8 +528,10 @@ permalink: /index.html
 {% set igFallback = [
     { img: "/images/pageHeaders/7435.jpg",              link: "https://www.instagram.com/gutefoods", alt: "GÜTE Crunch bar in the wild" },
     { img: "/images/products/cookie-enhanced-v1.jpg",   link: "https://www.instagram.com/gutefoods", alt: "Gute Cookie 4-pack" },
+    { img: "/images/products/crunch-cross-section.jpg", link: "https://www.instagram.com/gutefoods", alt: "GÜTE Crunch broken open, fruit-dusted core" },
     { img: "/images/core-grains.jpg",                   link: "https://www.instagram.com/gutefoods", alt: "Ancient grains and seeds" },
     { img: "/images/products/sticks-enhanced-v1.jpg",   link: "https://www.instagram.com/gutefoods", alt: "GÜTE Sticks 6-pack, hemp and poppy" },
+    { img: "/images/products/crunch-foil.jpg",          link: "https://www.instagram.com/gutefoods", alt: "GÜTE Crunch unwrapped from its foil" },
     { img: "/images/pageHeaders/gute-seal.jpg",         link: "https://www.instagram.com/gutefoods", alt: "GÜTE seal: good for your gut, good for our planet" }
 ] %}
 {% set igPosts = instagram if instagram and instagram.length else igFallback %}

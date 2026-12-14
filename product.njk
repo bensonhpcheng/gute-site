@@ -25,12 +25,28 @@ eleventyComputed:
 
 <section class="pp-body">
     <div class="pp-body-inner">
+        <div class="pp-media">
         <div class="pp-visual reveal{% if product.image %} is-photo{% endif %}">
             {% if product.image %}
-            <img src="{{ product.image }}" alt="{{ product.name }}">
+            <img src="{{ product.image }}" alt="{{ product.gallery[0].alt if product.gallery else product.name }}" id="ppMainImg">
             {% else %}
             <div class="pp-visual-placeholder"><span class="ph-name">{{ product.name }}</span><span class="ph-note">Photo coming</span></div>
             {% endif %}
+        </div>
+        {% if product.gallery and product.gallery.length > 1 %}
+        <div class="pp-thumbs reveal" role="group" aria-label="{{ product.name }} photos">
+            {% for g in product.gallery %}<button type="button" class="pp-thumb{% if loop.first %} on{% endif %}" data-src="{{ g.src }}" data-alt="{{ g.alt }}" aria-label="Show photo: {{ g.alt }}"{% if loop.first %} aria-pressed="true"{% else %} aria-pressed="false"{% endif %}><img src="{{ g.src }}" alt="" loading="lazy"></button>{% endfor %}
+        </div>
+        <script>
+        document.querySelectorAll('.pp-thumb').forEach(function (b) {
+            b.addEventListener('click', function () {
+                var main = document.getElementById('ppMainImg');
+                main.src = b.dataset.src; main.alt = b.dataset.alt;
+                document.querySelectorAll('.pp-thumb').forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+            });
+        });
+        </script>
+        {% endif %}
         </div>
 
         <div class="reveal d1">
