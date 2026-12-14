@@ -179,6 +179,10 @@ permalink: /index.html
     .tiers-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300; line-height: 1.15; color: var(--parchment); margin-bottom: 3.5rem; }
     .tiers-title em { font-style: italic; color: var(--berry-pink); }
     .tiers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .tiers-head { display: grid; grid-template-columns: 1fr 280px; gap: 3rem; align-items: end; margin-bottom: 3.5rem; }
+    .tiers-head .tiers-title { margin-bottom: 0; }
+    .tiers-photo { margin: 0; border-radius: 4px; overflow: hidden; aspect-ratio: 4 / 5; box-shadow: 0 18px 50px rgba(0,0,0,0.35); }
+    .tiers-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .tier-card { border-radius: 4px; overflow: hidden; }
     .tier-card.main { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); }
     .tier-card.prem { background: rgba(158,107,26,0.11); border: 1px solid rgba(196,134,42,0.32); }
@@ -249,6 +253,8 @@ permalink: /index.html
         .bar-core { left:18px; right:18px; top:18px; bottom:18px; border-radius:6px; }
         .product-section, .tiers-section, .form-section { padding:5rem 1.5rem; }
         .tiers-grid { grid-template-columns:1fr; }
+        .tiers-head { grid-template-columns:1fr; gap:2rem; }
+        .tiers-photo { aspect-ratio: 4 / 3; }
         .form-row { grid-template-columns:1fr; }
         .radio-grid.c3 { grid-template-columns:1fr 1fr; }
     }
@@ -326,9 +332,12 @@ permalink: /index.html
 <!-- TWO TIERS -->
 <section class="tiers-section">
     <div class="tiers-inner">
-        <div class="reveal">
-            <p class="tiers-eyebrow">The Lineup / GÜTE Crunch</p>
-            <h2 class="tiers-title">Same core.<br><em>Two chocolates.</em></h2>
+        <div class="tiers-head">
+            <div class="reveal">
+                <p class="tiers-eyebrow">The Lineup / GÜTE Crunch</p>
+                <h2 class="tiers-title">Same core.<br><em>Two chocolates.</em></h2>
+            </div>
+            <figure class="tiers-photo reveal d1"><img src="/images/products/crunch-pair.jpg" alt="Two GÜTE Crunch bars in dark chocolate" loading="lazy"></figure>
         </div>
         <div class="tiers-grid">
             <div class="tier-card main reveal">
