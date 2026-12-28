@@ -55,6 +55,7 @@ Not published: `docs/` is in `.eleventyignore`.
 
 - 2026-12-27 — STAGING, awaiting Benson's review: home bar illustration split into three product sections (#crunch / #cookie / #sticks) with a jump strip; new drawings in `_includes/art-cookie.njk`, `art-sticks.njk`; Cookie/Sticks numbers come from Li's v1 panels. Protein comparison adds dairy milk, tofu, edamame, chickpeas, almond milk (approximate, portions matched to 6g).
 - 2026-12-28 — STAGING, awaiting review (replaces the Dec 27 stacked sections: too long on iOS, home lost focus). Home = hero → tabbed lineup (Crunch / Cookie / Sticks, `/#cookie` + `/#sticks` open a tab) → order → Instagram. New drawings `_includes/art-{crunch,cookie,sticks}.njk`. "Same core. Two chocolates." moved to the Crunch product page (`_includes/crunch-tiers.njk`); "Same core. New shapes." cards removed from home (same cards are on /products.html). Products page gets a "Find your GÜTE" comparison table.
+- 2026-12-28 — STAGING: Crunch pieces are now "bars" (Benson); Sticks stay "sticks". 1 serving = 1 pack = 2 bars (about 42g), so "per bar" nutrition figures became "per serving" (EN/ES/ZH). Holiday box = 12 Crunch bars (6 packs; inferred from `packs: 6`, confirm). `Code.gs` item names changed too: re-paste + new deployment version needed when this goes live.
 - Workflow (Benson, Dec 27): push to `staging` only unless he says "push to main".
 
 ## Future web dev options (parked, Dec 12 — not scheduled)

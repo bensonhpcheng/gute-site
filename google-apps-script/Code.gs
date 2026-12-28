@@ -22,10 +22,10 @@ const TZ = 'America/New_York';
 // Keep ITEMS + COUNTIES in sync with _data/shop.js on the website.
 // The script recalculates prices itself; it never trusts the browser total.
 const ITEMS = {
-  crunch: { name: 'GÜTE Crunch · Belgian (2 sticks)', price: 5,  packs: 1 },
+  crunch: { name: 'GÜTE Crunch · Belgian (2 bars)', price: 5,  packs: 1 },
   cookie: { name: 'Gute Cookie (4-pack)',             price: 8,  packs: 1 },
   sticks: { name: 'Sticks (6-pack)',                  price: 7,  packs: 1 },
-  box:    { name: 'Holiday box (12 sticks)',          price: 34, packs: 6 },
+  box:    { name: 'Holiday box (12 Crunch bars)',          price: 34, packs: 6 },
 };
 const COUNTIES     = ['Essex', 'Hudson', 'Passaic', 'Morris', 'Union']; // PLACEHOLDER — confirm
 const WEEKLY_CAP   = 40;     // packs per week (holiday box = 6). PLACEHOLDER — confirm
