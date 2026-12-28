@@ -172,6 +172,27 @@ permalink: /index.html
     .sp-text .aside { color: var(--text-soft); font-size: 0.82rem; }
     .product-serving { font-family: 'Courier Prime', monospace; font-size: 0.58rem; letter-spacing: 0.2em; color: var(--text-ghost); }
 
+    /* ─── LINEUP (three product sections) ─── */
+    .lineup-nav { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--dark); }
+    .lineup-nav a { padding: 1.5rem 1rem; text-align: center; text-decoration: none; border-left: 1px solid rgba(240,230,208,0.12); transition: background 0.2s; }
+    .lineup-nav a:first-child { border-left: 0; }
+    .lineup-nav a:hover, .lineup-nav a:focus-visible { background: rgba(194,96,144,0.18); }
+    .lineup-nav b { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 400; color: var(--parchment); line-height: 1.15; }
+    .lineup-nav span { display: block; font-size: 0.85rem; color: var(--grain-light); margin-top: 0.25rem; line-height: 1.35; }
+    .product-section { scroll-margin-top: 3rem; }
+    .product-section.is-cookie { background: #F1E3C8; }
+    .product-section.is-sticks { background: #F6E7EC; }
+    .product-section .bar-legend { min-width: 0; }
+    .art-cookie { width: 270px; height: auto; flex-shrink: 0; filter: drop-shadow(0 26px 34px rgba(22,10,4,0.32)); }
+    .art-sticks { width: 235px; height: auto; flex-shrink: 0; filter: drop-shadow(0 26px 34px rgba(22,10,4,0.32)); }
+    .ldot-hemp { background: #E2D6AC; border: 1.5px solid #9C8F5E; }
+    .ldot-pump { background: #7F8F4A; }
+    .product-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 2rem; }
+    @media (min-width:901px) {
+        .is-cookie .product-inner, .is-sticks .product-inner { gap: 4rem; }
+        .is-cookie .bar-wrap { order: 2; }
+    }
+
     /* ─── TWO TIERS ─── */
     .tiers-section { background: var(--blueberry); padding: 8rem 3rem; }
     .tiers-inner { max-width: 1100px; margin: 0 auto; }
@@ -249,6 +270,7 @@ permalink: /index.html
         .product-inner { grid-template-columns:1fr; gap:3.5rem; }
         .bar-wrap { justify-content:center; }
         .bar-art { width:120px; height:375px; border-radius:21px; }
+        .art-sticks { width:180px; }
         .bar-berry-layer { inset:12px; border-radius:10px; }
         .bar-core { left:18px; right:18px; top:18px; bottom:18px; border-radius:6px; }
         .product-section, .tiers-section, .form-section { padding:5rem 1.5rem; }
@@ -259,6 +281,11 @@ permalink: /index.html
         .radio-grid.c3 { grid-template-columns:1fr 1fr; }
     }
     @media (max-width:480px) {
+        .is-cookie .bar-wrap, .is-sticks .bar-wrap { flex-direction:column; align-items:center; gap:1.5rem; }
+        .is-cookie .bar-legend, .is-sticks .bar-legend { gap:1.1rem; padding-top:0; }
+        .lineup-nav a { padding:1.1rem 0.5rem; }
+        .lineup-nav b { font-size:1.15rem; }
+        .lineup-nav span { font-size:0.75rem; }
         .radio-grid.c2, .radio-grid.c3 { grid-template-columns:1fr; }
     }
 </style>
@@ -288,8 +315,15 @@ permalink: /index.html
     </div>
 </div>
 
-<!-- PRODUCT -->
-<section class="product-section">
+<!-- THE LINEUP: three product sections, one selling point each -->
+{# a div, not <nav>: the global nav{} rule is the fixed site header #}
+<div class="lineup-nav" role="navigation" aria-label="Products">
+    <a href="#crunch"><b>GÜTE Crunch</b><span>The fruit-dusted original</span></a>
+    <a href="#cookie"><b>Gute Cookie</b><span>Sweetened only with dates</span></a>
+    <a href="#sticks"><b>GÜTE Sticks</b><span>Thin, toasty, seeded</span></a>
+</div>
+
+<section class="product-section" id="crunch">
     <div class="product-inner">
         <div class="bar-wrap reveal">
             <div class="bar-art">
@@ -325,6 +359,77 @@ permalink: /index.html
                 <div class="sp-row"><span class="sp-tag">Baked</span><span class="sp-text"><strong>Baked, never fried</strong> — that crunch comes from the oven, not a deep fryer. <span class="aside">Less oil, cleaner label, same snap.</span></span></div>
             </div>
             <p class="product-serving">2 sticks per serving &nbsp;·&nbsp; approx. 42g &nbsp;·&nbsp; every ingredient earns its spot</p>
+            <div class="product-cta"><a href="#order" class="pp-cta">Order now →</a><a href="/products/crunch.html" class="pp-link">See GÜTE Crunch</a></div>
+        </div>
+    </div>
+</section>
+
+<section class="product-section is-cookie" id="cookie">
+    <div class="product-inner">
+        <div class="bar-wrap reveal">
+            {% include "art-cookie.njk" %}
+            <div class="bar-legend">
+                <div class="legend-item">
+                    <div class="legend-dot-row"><div class="ldot ldot-hemp"></div><span class="legend-label">Hemp + Poppy</span></div>
+                    <div class="legend-detail">Hemp hearts and<br>poppy seeds.</div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot-row"><div class="ldot ldot-pump"></div><span class="legend-label">Pumpkin + Sunflower</span></div>
+                    <div class="legend-detail">Pumpkin and<br>sunflower seeds.</div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot-row"><div class="ldot ldot-grain"></div><span class="legend-label">Same core</span></div>
+                    <div class="legend-detail">Seven grains and seeds, plant protein, six fibers.</div>
+                </div>
+            </div>
+        </div>
+        <div class="reveal d1">
+            <p class="product-sku">Gute Cookie / Hemp + Poppy · Pumpkin + Sunflower</p>
+            <h2 class="product-headline">Sweet from dates.<br><em>Only dates.</em></h2>
+            <p class="product-hook">The GÜTE core, baked into a cookie. Date powder is the only sweetener on the label.</p>
+            <div class="selling-points">
+                <div class="sp-row"><span class="sp-tag">0g Added</span><span class="sp-text"><strong>No added sugar.</strong> Date powder does all the sweetening.</span></div>
+                <div class="sp-row"><span class="sp-tag">Per Cookie</span><span class="sp-text"><strong>3g fiber, 4g protein</strong> and 130 calories in each 28g cookie.</span></div>
+                <div class="sp-row"><span class="sp-tag">Two Tops</span><span class="sp-text"><strong>Pick your seeds.</strong> Hemp hearts and poppy, or pumpkin and sunflower.</span></div>
+                <div class="sp-row"><span class="sp-tag">Good Fats</span><span class="sp-text"><strong>Olive oil and coconut oil.</strong> No butter, no eggs.</span></div>
+            </div>
+            <p class="product-serving">4 cookies per pack &nbsp;·&nbsp; 1 cookie (28g) per serving</p>
+            <div class="product-cta"><a href="#order" class="pp-cta">Order now →</a><a href="/products/cookie.html" class="pp-link">See Gute Cookie</a></div>
+        </div>
+    </div>
+</section>
+
+<section class="product-section is-sticks" id="sticks">
+    <div class="product-inner">
+        <div class="bar-wrap reveal">
+            {% include "art-sticks.njk" %}
+            <div class="bar-legend">
+                <div class="legend-item">
+                    <div class="legend-dot-row"><div class="ldot ldot-hemp"></div><span class="legend-label">Seed Topping</span></div>
+                    <div class="legend-detail">Hemp hearts and<br>poppy seeds.</div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot-row"><div class="ldot ldot-choco"></div><span class="legend-label">Thin Coat</span></div>
+                    <div class="legend-detail">A lighter layer of<br>dark chocolate.</div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot-row"><div class="ldot ldot-grain"></div><span class="legend-label">Toasty Core</span></div>
+                    <div class="legend-detail">The Crunch core,<br>shaped thinner.</div>
+                </div>
+            </div>
+        </div>
+        <div class="reveal d1">
+            <p class="product-sku">GÜTE Sticks / Dark Chocolate · Hemp + Poppy</p>
+            <h2 class="product-headline">Thinner. Toastier.<br><em>Made to share.</em></h2>
+            <p class="product-hook">The Crunch core in a slim stick, baked until it turns toasty and nutty, with less chocolate and more seeds.</p>
+            <div class="selling-points">
+                <div class="sp-row"><span class="sp-tag">6g + 6g</span><span class="sp-text"><strong>6g fiber and 6g protein</strong> in three sticks (36g).</span></div>
+                <div class="sp-row"><span class="sp-tag">Thin Coat</span><span class="sp-text"><strong>A lighter layer of dark chocolate,</strong> so the toasted grain comes through.</span></div>
+                <div class="sp-row"><span class="sp-tag">Seeded</span><span class="sp-text"><strong>Hemp hearts and poppy seeds</strong> on every stick, for extra crunch.</span></div>
+                <div class="sp-row"><span class="sp-tag">Six Pack</span><span class="sp-text"><strong>Six sticks in a pack.</strong> Two servings, or one very good friend.</span></div>
+            </div>
+            <p class="product-serving">6 sticks per pack &nbsp;·&nbsp; 3 sticks (36g) per serving</p>
+            <div class="product-cta"><a href="#order" class="pp-cta">Order now →</a><a href="/products/sticks.html" class="pp-link">See GÜTE Sticks</a></div>
         </div>
     </div>
 </section>

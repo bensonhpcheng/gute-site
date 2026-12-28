@@ -53,6 +53,9 @@ Not published: `docs/` is in `.eleventyignore`.
 - 2026-12-12 — Order backend live: Code.gs pasted, installTriggers run, deployment updated (same URL). Endpoint answers "GÜTE endpoint is live."; testOrder confirmation email received. Counties + WEEKLY_CAP still placeholders.
 - 2026-12-12 — Glare-free product photos (Drive "Product Photo": Gute-Cookie_/GUTE-Sticks_product-photo_enhanced_v1.jpg) → images/products/cookie-enhanced-v1.jpg, sticks-enhanced-v1.jpg. Used on product pages, order form, and home IG carousel fallback (+ gute-seal.jpg). Old glare shots img-8100…8107 removed from the site (originals stay in Drive).
 
+- 2026-12-27 — STAGING, awaiting Benson's review: home bar illustration split into three product sections (#crunch / #cookie / #sticks) with a jump strip; new drawings in `_includes/art-cookie.njk`, `art-sticks.njk`; Cookie/Sticks numbers come from Li's v1 panels. Protein comparison adds dairy milk, tofu, edamame, chickpeas, almond milk (approximate, portions matched to 6g).
+- Workflow (Benson, Dec 27): push to `staging` only unless he says "push to main".
+
 ## Future web dev options (parked, Dec 12 — not scheduled)
 
 ### Internal order notifications (push to Benson's + Li's iPhones)

@@ -57,6 +57,10 @@ permalink: /ingredients.html
     .eq-pile { display: flex; flex-wrap: wrap; align-content: flex-end; gap: 0.15rem 0.35rem; min-height: 128px; margin-bottom: 1.1rem; font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1; }
     .eq-pile.dense { font-size: clamp(1.5rem, 2.8vw, 2.05rem); }
     .eq-item { display: inline-block; animation: eqDrop 0.55s cubic-bezier(0.25, 1.4, 0.5, 1) both; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.35)); }
+    .eq-shape { align-self: center; }
+    .eq-tofu { width: 1.25em; height: 1.05em; border-radius: 0.14em; background: linear-gradient(180deg, #FFFDF4 0 34%, #EADFC4 35% 100%); }
+    .eq-edamame { width: 0.62em; height: 0.44em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #C9E58C, #7FB043 75%); }
+    .eq-chickpea { width: 0.5em; height: 0.48em; border-radius: 50% 50% 48% 52%; background: radial-gradient(circle at 35% 30%, #F6DFA6, #CFA052 78%); }
     .eq-item.partial { opacity: 0.4; transform: scale(0.7); animation-name: eqDropPartial; }
     @keyframes eqDrop { from { opacity: 0; transform: translateY(-70px) rotate(-25deg); } to { opacity: 1; transform: translateY(0) rotate(0); } }
     @keyframes eqDropPartial { from { opacity: 0; transform: translateY(-70px) scale(0.7); } to { opacity: 0.4; transform: translateY(0) scale(0.7); } }
@@ -235,7 +239,7 @@ permalink: /ingredients.html
         </div>
         <div class="eq-progress"><span data-eq="bar"></span></div>
 
-        <p class="eq-foot">Food values are approximate (USDA FoodData Central). Based on the current GÜTE Crunch panel of 10g fiber and 6g plant protein per serving, which is preliminary and being recalculated.</p>
+        <p class="eq-foot">Food values are approximate (USDA FoodData Central); tofu and plant milks vary by brand. Based on the current GÜTE Crunch panel of 10g fiber and 6g plant protein per serving, which is preliminary and being recalculated.</p>
     </section>
 
     <!-- NUTRITION FACTS -->
@@ -927,7 +931,8 @@ permalink: /ingredients.html
 <script>
 /* ── 1 GÜTE = ___ pile-up slider ──────────────────────────────
    Edit the comparisons here. n = how many emoji drop in;
-   partial = adds one faded emoji for the "+" in "2+ apples".  */
+   partial = adds one faded emoji for the "+" in "2+ apples".
+   shape = drawn in CSS (.eq-tofu etc.) where no reliable emoji exists.  */
 (function () {
     const DATA = {
         fiber: { val: '10g fiber', items: [
@@ -940,6 +945,11 @@ permalink: /ingredients.html
         ]},
         protein: { val: '6g plant protein', items: [
             { e: '🥚', n: 1, amount: '1 egg',      food: 'large',               quip: 'Same protein. Zero egg.' },
+            { e: '🥛', n: 1, amount: '¾ cup',      food: 'dairy milk',          quip: 'Same protein. No cow.' },
+            { shape: 'tofu', n: 2, partial: true, amount: '2½ oz', food: 'firm tofu',  quip: 'No pressing, no marinade.' },
+            { shape: 'edamame', n: 12, amount: '⅓ cup', food: 'shelled edamame',       quip: 'Good stuff. Harder to keep in a pocket.' },
+            { shape: 'chickpea', n: 14, amount: 'just under ½ cup', food: 'cooked chickpeas', quip: 'No can opener required.' },
+            { e: '🥛', n: 6, amount: '6 cups',     food: 'unsweetened almond milk', quip: 'Most of a half-gallon carton.' },
             { e: '🥜', n: 2, amount: '2 tbsp',     food: 'peanut butter',       quip: 'The protein, none of the peanuts.' },
             { e: '🥣', n: 1, amount: '¾ cup',      food: 'cooked quinoa',       quip: 'Already one of our seven grains.' }
         ]}
@@ -980,7 +990,7 @@ permalink: /ingredients.html
         for (let k = 0; k < total; k++) {
             const s = document.createElement('span');
             s.className = 'eq-item' + (it.partial && k === total - 1 ? ' partial' : '');
-            s.textContent = it.e;
+            if (it.shape) s.classList.add('eq-shape', 'eq-' + it.shape); else s.textContent = it.e;
             s.style.animationDelay = (k * step) + 'ms';
             pile.appendChild(s);
         }
