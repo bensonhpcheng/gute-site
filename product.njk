@@ -99,6 +99,8 @@ eleventyComputed:
     </div>
 </section>
 
+{% if product.slug == "crunch" %}{% include "crunch-tiers.njk" %}{% endif %}
+
 <section class="pp-section">
     <div class="pp-section-inner">
         <h2 class="pp-section-title">More from <em>GÜTE</em></h2>

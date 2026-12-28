@@ -54,6 +54,7 @@ Not published: `docs/` is in `.eleventyignore`.
 - 2026-12-12 — Glare-free product photos (Drive "Product Photo": Gute-Cookie_/GUTE-Sticks_product-photo_enhanced_v1.jpg) → images/products/cookie-enhanced-v1.jpg, sticks-enhanced-v1.jpg. Used on product pages, order form, and home IG carousel fallback (+ gute-seal.jpg). Old glare shots img-8100…8107 removed from the site (originals stay in Drive).
 
 - 2026-12-27 — STAGING, awaiting Benson's review: home bar illustration split into three product sections (#crunch / #cookie / #sticks) with a jump strip; new drawings in `_includes/art-cookie.njk`, `art-sticks.njk`; Cookie/Sticks numbers come from Li's v1 panels. Protein comparison adds dairy milk, tofu, edamame, chickpeas, almond milk (approximate, portions matched to 6g).
+- 2026-12-28 — STAGING, awaiting review (replaces the Dec 27 stacked sections: too long on iOS, home lost focus). Home = hero → tabbed lineup (Crunch / Cookie / Sticks, `/#cookie` + `/#sticks` open a tab) → order → Instagram. New drawings `_includes/art-{crunch,cookie,sticks}.njk`. "Same core. Two chocolates." moved to the Crunch product page (`_includes/crunch-tiers.njk`); "Same core. New shapes." cards removed from home (same cards are on /products.html). Products page gets a "Find your GÜTE" comparison table.
 - Workflow (Benson, Dec 27): push to `staging` only unless he says "push to main".
 
 ## Future web dev options (parked, Dec 12 — not scheduled)

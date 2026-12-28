@@ -108,129 +108,49 @@ permalink: /index.html
         animation: pulse 2.2s ease-in-out infinite;
     }
 
-    /* ─── PRODUCT SECTION ─── */
-    .product-section { background: var(--cream); padding: 9rem 3rem; }
-    .product-inner {
-        max-width: 1100px;
-        margin: 0 auto;
-        display: grid;
-        grid-template-columns: auto 1fr;
-        gap: 6rem;
-        align-items: center;
+    /* ─── LINEUP (tabs) ─── */
+    .lineup { background: var(--cream); padding: 6rem 3rem; }
+    .lu-inner { max-width: 1060px; margin: 0 auto; }
+    .lu-head { text-align: center; margin-bottom: 2.5rem; }
+    .lu-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.3rem, 5vw, 3.8rem); font-weight: 300; line-height: 1.05; color: var(--dark); text-wrap: balance; }
+    .lu-title em { font-style: italic; color: var(--berry); }
+    .lu-lede { font-size: 1.02rem; line-height: 1.6; color: var(--text-mid); max-width: 30rem; margin: 1rem auto 0; text-wrap: balance; }
+    .lu-tabs { display: none; grid-template-columns: repeat(3, 1fr); max-width: 560px; margin: 0 auto; border-bottom: 1px solid rgba(22,10,4,0.16); }
+    .js-tabs .lu-tabs { display: grid; }
+    .lu-tab { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; font-weight: 400; line-height: 1; color: var(--text-soft); background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 0.95rem 0.5rem; min-height: 48px; cursor: pointer; transition: color 0.2s, border-color 0.2s; }
+    .lu-tab:hover { color: var(--dark); }
+    .lu-tab[aria-selected="true"] { color: var(--dark); border-color: var(--stamp); }
+    .lu-tab:focus-visible { outline: 2px solid var(--stamp); outline-offset: 2px; }
+    /* panels share one grid cell, so switching never changes the page height */
+    .js-tabs .lu-panels { display: grid; }
+    .js-tabs .lu-panel { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 0.3s ease; }
+    .js-tabs .lu-panel.on { visibility: visible; opacity: 1; }
+    .lu-panel { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3.5rem; align-items: center; padding-top: 2.5rem; }
+    .lu-panel { scroll-margin-top: 11rem; }
+    .lu-fig { margin: 0; text-align: center; background: radial-gradient(ellipse 50% 50% at 50% 50%, var(--tint), transparent); }
+    .lu-art { display: block; width: 100%; height: auto; }
+    .lu-fig figcaption { font-size: 0.85rem; color: var(--text-soft); margin-top: 0.25rem; }
+    .lu-name { font-size: 0.9rem; font-weight: 500; color: var(--stamp); margin-bottom: 0.5rem; }
+    .lu-h { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3.6vw, 2.9rem); font-weight: 300; line-height: 1.08; color: var(--dark); }
+    .lu-h em { font-style: italic; color: var(--berry); }
+    .lu-copy { font-size: 1rem; line-height: 1.6; color: var(--text-mid); margin-top: 0.9rem; max-width: 27rem; }
+    .lu-stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 2.4rem; margin: 1.6rem 0 0.7rem; }
+    .lu-stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+    .lu-stats dd { margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 2.6rem; font-weight: 400; line-height: 1; color: var(--dark); font-variant-numeric: lining-nums; }
+    .lu-stats dt { font-size: 0.85rem; color: var(--text-mid); margin-top: 0.3rem; }
+    .lu-per { font-size: 0.82rem; color: var(--text-soft); }
+    .lu-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1.4rem; margin-top: 1.6rem; }
+    .lu-more { font-size: 0.95rem; color: var(--dark); text-underline-offset: 4px; text-decoration-color: rgba(22,10,4,0.35); }
+    .lu-more:hover { color: var(--stamp); }
+    @media (max-width:900px) {
+        .lineup { padding: 3.5rem 1.5rem; }
+        .lu-head { margin-bottom: 1.4rem; }
+        .lu-panel { grid-template-columns: 1fr; gap: 1.2rem; padding-top: 1.2rem; align-items: start; align-content: start; }
+        .lu-art { max-width: 330px; margin: 0 auto; }
+        .lu-stats { grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.2rem; }
+        .lu-stats dd { font-size: 2.2rem; }
     }
-
-    /* BAR CROSS-SECTION */
-    .bar-wrap { display: flex; gap: 2.5rem; align-items: flex-start; flex-shrink: 0; }
-    .bar-art {
-        width: 160px; height: 500px; border-radius: 28px;
-        background: linear-gradient(170deg, #2A1006 0%, #1A0802 50%, #220E05 100%);
-        position: relative; overflow: hidden;
-        box-shadow:
-            0 60px 100px rgba(22,10,4,0.42),
-            0 10px 28px rgba(22,10,4,0.26),
-            inset 0 1px 0 rgba(255,255,255,0.05),
-            inset 0 -1px 0 rgba(0,0,0,0.3);
-    }
-    .bar-berry-layer {
-        position: absolute; inset: 16px; border-radius: 14px;
-        background: linear-gradient(145deg, #9B3EA8 0%, #C86898 40%, #A03070 70%, #7A2858 100%);
-    }
-    .bar-core {
-        position: absolute; left: 24px; right: 24px; top: 24px; bottom: 24px; border-radius: 8px;
-        background: #C09040 url('/images/core-grains.jpg') center / cover;
-        box-shadow: inset 0 3px 12px rgba(0,0,0,0.28), inset 0 -2px 8px rgba(0,0,0,0.2);
-    }
-    .bar-shine {
-        position: absolute; top: 0; left: 8%; width: 16%; height: 100%;
-        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.07), transparent);
-        border-radius: 28px; pointer-events: none;
-    }
-    .bar-edge-gloss {
-        position: absolute; inset: 0; border-radius: 28px;
-        background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, transparent 30%, transparent 70%, rgba(0,0,0,0.15) 100%);
-        pointer-events: none;
-    }
-    .bar-legend { display: flex; flex-direction: column; gap: 2.2rem; padding-top: 1.5rem; }
-    .legend-dot-row { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.3rem; }
-    .ldot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-    .ldot-choco { background: linear-gradient(135deg, #2A1006, #1A0802); border: 1.5px solid rgba(200,164,106,0.5); box-shadow: inset 0 1px 2px rgba(255,255,255,0.1); }
-    .ldot-berry { background: linear-gradient(135deg, #C86898, #9B3EA8); }
-    .ldot-grain { background: linear-gradient(135deg, #EDD8A8, #C09040); }
-    .legend-label { font-family: 'Courier Prime', monospace; font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-soft); font-weight: 700; }
-    .legend-detail { font-size: 0.84rem; color: var(--text-mid); padding-left: 1.65rem; line-height: 1.55; }
-
-    .product-sku { font-family: 'Courier Prime', monospace; font-size: 0.6rem; letter-spacing: 0.38em; color: var(--stamp); margin-bottom: 1.25rem; }
-    .product-headline { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.6rem, 4.5vw, 4rem); font-weight: 300; line-height: 1.05; color: var(--dark); margin-bottom: 0.75rem; }
-    .product-headline em { font-style: italic; color: var(--berry); }
-    .product-hook { font-size: 1.05rem; color: var(--text-mid); margin-bottom: 2.75rem; line-height: 1.65; max-width: 400px; font-weight: 400; }
-    .selling-points { display: flex; flex-direction: column; margin-bottom: 2.5rem; }
-    .sp-row { display: grid; grid-template-columns: 90px 1fr; gap: 1.25rem; align-items: baseline; padding: 1.1rem 0; border-top: 1px solid rgba(22,10,4,0.09); }
-    .sp-row:last-child { border-bottom: 1px solid rgba(22,10,4,0.09); }
-    .sp-tag { font-family: 'Courier Prime', monospace; font-size: 0.54rem; letter-spacing: 0.18em; color: var(--stamp); text-transform: uppercase; white-space: nowrap; padding-top: 2px; font-weight: 700; }
-    .sp-text { font-size: 0.92rem; color: var(--text-body); line-height: 1.55; font-weight: 400; }
-    .sp-text strong { font-weight: 600; color: var(--dark); }
-    .sp-text .aside { color: var(--text-soft); font-size: 0.82rem; }
-    .product-serving { font-family: 'Courier Prime', monospace; font-size: 0.58rem; letter-spacing: 0.2em; color: var(--text-ghost); }
-
-    /* ─── LINEUP (three product sections) ─── */
-    .lineup-nav { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--dark); }
-    .lineup-nav a { padding: 1.5rem 1rem; text-align: center; text-decoration: none; border-left: 1px solid rgba(240,230,208,0.12); transition: background 0.2s; }
-    .lineup-nav a:first-child { border-left: 0; }
-    .lineup-nav a:hover, .lineup-nav a:focus-visible { background: rgba(194,96,144,0.18); }
-    .lineup-nav b { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 400; color: var(--parchment); line-height: 1.15; }
-    .lineup-nav span { display: block; font-size: 0.85rem; color: var(--grain-light); margin-top: 0.25rem; line-height: 1.35; }
-    .product-section { scroll-margin-top: 3rem; }
-    .product-section.is-cookie { background: #F1E3C8; }
-    .product-section.is-sticks { background: #F6E7EC; }
-    .product-section .bar-legend { min-width: 0; }
-    .art-cookie { width: 270px; height: auto; flex-shrink: 0; filter: drop-shadow(0 26px 34px rgba(22,10,4,0.32)); }
-    .art-sticks { width: 235px; height: auto; flex-shrink: 0; filter: drop-shadow(0 26px 34px rgba(22,10,4,0.32)); }
-    .ldot-hemp { background: #E2D6AC; border: 1.5px solid #9C8F5E; }
-    .ldot-pump { background: #7F8F4A; }
-    .product-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 2rem; }
-    @media (min-width:901px) {
-        .is-cookie .product-inner, .is-sticks .product-inner { gap: 4rem; }
-        .is-cookie .bar-wrap { order: 2; }
-    }
-
-    /* ─── TWO TIERS ─── */
-    .tiers-section { background: var(--blueberry); padding: 8rem 3rem; }
-    .tiers-inner { max-width: 1100px; margin: 0 auto; }
-    .tiers-eyebrow { font-family: 'Courier Prime', monospace; font-size: 0.6rem; letter-spacing: 0.45em; text-transform: uppercase; color: var(--berry-light); opacity: 0.55; margin-bottom: 0.9rem; }
-    .tiers-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300; line-height: 1.15; color: var(--parchment); margin-bottom: 3.5rem; }
-    .tiers-title em { font-style: italic; color: var(--berry-pink); }
-    .tiers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
-    .tiers-head { display: grid; grid-template-columns: 1fr 280px; gap: 3rem; align-items: end; margin-bottom: 3.5rem; }
-    .tiers-head .tiers-title { margin-bottom: 0; }
-    .tiers-photo { margin: 0; border-radius: 4px; overflow: hidden; aspect-ratio: 4 / 5; box-shadow: 0 18px 50px rgba(0,0,0,0.35); }
-    .tiers-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .tier-card { border-radius: 4px; overflow: hidden; }
-    .tier-card.main { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); }
-    .tier-card.prem { background: rgba(158,107,26,0.11); border: 1px solid rgba(196,134,42,0.32); }
-    .tier-top { padding: 2.5rem 2.5rem 2rem; border-bottom: 1px solid rgba(255,255,255,0.07); }
-    .tier-pill { font-family: 'Courier Prime', monospace; font-size: 0.52rem; letter-spacing: 0.35em; text-transform: uppercase; padding: 0.28rem 0.7rem; border-radius: 2px; display: inline-block; margin-bottom: 1.5rem; }
-    .tier-card.main .tier-pill { background: rgba(255,255,255,0.09); color: var(--berry-light); }
-    .tier-card.prem .tier-pill { background: rgba(158,107,26,0.28); color: var(--date-warm); border: 1px solid rgba(196,134,42,0.3); }
-    .tier-sku { font-family: 'Courier Prime', monospace; font-size: 0.55rem; letter-spacing: 0.28em; margin-bottom: 0.55rem; }
-    .tier-card.main .tier-sku { color: var(--berry-light); opacity: 0.45; }
-    .tier-card.prem .tier-sku { color: var(--date-warm); opacity: 0.5; }
-    .tier-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.75rem, 2.8vw, 2.5rem); font-weight: 300; line-height: 1.1; margin-bottom: 1rem; }
-    .tier-card.main .tier-name { color: var(--parchment); }
-    .tier-card.prem .tier-name { color: var(--grain-light); }
-    .tier-card.main .tier-name em { font-style: italic; color: var(--berry-pink); }
-    .tier-card.prem .tier-name em { font-style: italic; color: var(--date-warm); }
-    .tier-oneliner { font-size: 0.92rem; line-height: 1.7; font-weight: 400; }
-    .tier-card.main .tier-oneliner { color: rgba(240,230,208,0.62); }
-    .tier-card.prem .tier-oneliner { color: rgba(232,212,168,0.65); }
-    .tier-bottom { padding: 1.75rem 2.5rem 2.25rem; }
-    .tier-attrs { display: flex; flex-direction: column; gap: 0.85rem; }
-    .tier-attr { display: flex; align-items: center; gap: 0.9rem; }
-    .adot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
-    .tier-card.main .adot { background: var(--berry-pink); }
-    .tier-card.prem .adot { background: var(--date-warm); }
-    .atext { font-family: 'DM Sans', sans-serif; font-size: 0.92rem; line-height: 1.5; }
-    .tier-card.main .atext { color: rgba(240,230,208,0.85); }
-    .tier-card.prem .atext { color: rgba(232,212,168,0.9); }
+    @media (prefers-reduced-motion: reduce) { .js-tabs .lu-panel { transition: none; } }
 
     /* ─── FORM ─── */
     .form-section { background: var(--dark); padding: 8rem 3rem; }
@@ -267,25 +187,11 @@ permalink: /index.html
 
     /* ─── RESPONSIVE ─── */
     @media (max-width:900px) {
-        .product-inner { grid-template-columns:1fr; gap:3.5rem; }
-        .bar-wrap { justify-content:center; }
-        .bar-art { width:120px; height:375px; border-radius:21px; }
-        .art-sticks { width:180px; }
-        .bar-berry-layer { inset:12px; border-radius:10px; }
-        .bar-core { left:18px; right:18px; top:18px; bottom:18px; border-radius:6px; }
-        .product-section, .tiers-section, .form-section { padding:5rem 1.5rem; }
-        .tiers-grid { grid-template-columns:1fr; }
-        .tiers-head { grid-template-columns:1fr; gap:2rem; }
-        .tiers-photo { aspect-ratio: 4 / 3; }
+        .form-section { padding:5rem 1.5rem; }
         .form-row { grid-template-columns:1fr; }
         .radio-grid.c3 { grid-template-columns:1fr 1fr; }
     }
     @media (max-width:480px) {
-        .is-cookie .bar-wrap, .is-sticks .bar-wrap { flex-direction:column; align-items:center; gap:1.5rem; }
-        .is-cookie .bar-legend, .is-sticks .bar-legend { gap:1.1rem; padding-top:0; }
-        .lineup-nav a { padding:1.1rem 0.5rem; }
-        .lineup-nav b { font-size:1.15rem; }
-        .lineup-nav span { font-size:0.75rem; }
         .radio-grid.c2, .radio-grid.c3 { grid-template-columns:1fr; }
     }
 </style>
@@ -315,187 +221,82 @@ permalink: /index.html
     </div>
 </div>
 
-<!-- THE LINEUP: three product sections, one selling point each -->
-{# a div, not <nav>: the global nav{} rule is the fixed site header #}
-<div class="lineup-nav" role="navigation" aria-label="Products">
-    <a href="#crunch"><b>GÜTE Crunch</b><span>The fruit-dusted original</span></a>
-    <a href="#cookie"><b>Gute Cookie</b><span>Sweetened only with dates</span></a>
-    <a href="#sticks"><b>GÜTE Sticks</b><span>Thin, toasty, seeded</span></a>
-</div>
-
-<section class="product-section" id="crunch">
-    <div class="product-inner">
-        <div class="bar-wrap reveal">
-            <div class="bar-art">
-                <div class="bar-berry-layer"></div>
-                <div class="bar-core"></div>
-                <div class="bar-shine"></div>
-                <div class="bar-edge-gloss"></div>
-            </div>
-            <div class="bar-legend">
-                <div class="legend-item">
-                    <div class="legend-dot-row"><div class="ldot ldot-choco"></div><span class="legend-label">Chocolate Shell</span></div>
-                    <div class="legend-detail">Dark chocolate enrobe.<br>Two varieties.</div>
-                </div>
-                <div class="legend-item">
-                    <div class="legend-dot-row"><div class="ldot ldot-berry"></div><span class="legend-label">Fruit Coat</span></div>
-                    <div class="legend-detail">Freeze-dried blueberry &amp;<br>cranberry, lemon juice powder.</div>
-                </div>
-                <div class="legend-item">
-                    <div class="legend-dot-row"><div class="ldot ldot-grain"></div><span class="legend-label">Crunchy Core</span></div>
-                    <div class="legend-detail">Oat, Millet, Sorghum, Quinoa,<br>Teff, Chia &amp; Flax.<br>Pea + rice protein.<br>Green banana, cassava, acacia,<br>apple, oat bran &amp; psyllium fiber.</div>
-                </div>
-            </div>
+<!-- THE LINEUP: one section, three tabs. Without JS all three panels simply show. -->
+<section class="lineup" id="lineup">
+    <div class="lu-inner">
+        <div class="lu-head reveal">
+            <h2 class="lu-title">Flip it over. <em>Read every word.</em></h2>
+            <p class="lu-lede">One core of ancient grains, plant protein and six fibers. Three ways to enjoy it.</p>
         </div>
-        <div class="reveal d1">
-            <p class="product-sku">GÜTE Crunch / Lemon · Blueberry · Cranberry</p>
-            <h2 class="product-headline">Flip it over.<br><em>Read every word.</em></h2>
-            <p class="product-hook">Most bars don't survive that test. Every ingredient in GÜTE Crunch is there because it pulls its weight — not because it's cheap, and not to pad the label.</p>
-            <div class="selling-points">
-                <div class="sp-row"><span class="sp-tag">10g Fiber</span><span class="sp-text"><strong>Six types of prebiotic fiber</strong> — Oat Bran, Green Banana, Cassava, Psyllium, Acacia, Apple. <span class="aside">Most bars give you 3g from one source.</span></span></div>
-                <div class="sp-row"><span class="sp-tag">6g Protein</span><span class="sp-text"><strong>Pea + Rice protein</strong> together — a more complete amino acid profile than either alone. <span class="aside">Not a single isolated powder.</span></span></div>
-                <div class="sp-row"><span class="sp-tag">7 Grains</span><span class="sp-text"><strong>Seven ancient grains &amp; seeds</strong> — Oat, Millet, Sorghum, Quinoa, Teff, Chia, Flax. <span class="aside">Most bars pick one. We use seven.</span></span></div>
-                <div class="sp-row"><span class="sp-tag">Real Fruit</span><span class="sp-text"><strong>Made from fruit</strong> — freeze-dried blueberry and cranberry, dehydrated lemon juice — dusted on the core before enrobing. <span class="aside">No artificial flavoring.</span></span></div>
-                <div class="sp-row"><span class="sp-tag">Baked</span><span class="sp-text"><strong>Baked, never fried</strong> — that crunch comes from the oven, not a deep fryer. <span class="aside">Less oil, cleaner label, same snap.</span></span></div>
-            </div>
-            <p class="product-serving">2 sticks per serving &nbsp;·&nbsp; approx. 42g &nbsp;·&nbsp; every ingredient earns its spot</p>
-            <div class="product-cta"><a href="#order" class="pp-cta">Order now →</a><a href="/products/crunch.html" class="pp-link">See GÜTE Crunch</a></div>
+        <div class="lu-tabs" role="tablist" aria-label="Choose a product">
+            <button class="lu-tab" type="button" role="tab" id="tab-crunch" aria-controls="crunch" aria-selected="true">Crunch</button>
+            <button class="lu-tab" type="button" role="tab" id="tab-cookie" aria-controls="cookie" aria-selected="false" tabindex="-1">Cookie</button>
+            <button class="lu-tab" type="button" role="tab" id="tab-sticks" aria-controls="sticks" aria-selected="false" tabindex="-1">Sticks</button>
         </div>
-    </div>
-</section>
-
-<section class="product-section is-cookie" id="cookie">
-    <div class="product-inner">
-        <div class="bar-wrap reveal">
-            {% include "art-cookie.njk" %}
-            <div class="bar-legend">
-                <div class="legend-item">
-                    <div class="legend-dot-row"><div class="ldot ldot-hemp"></div><span class="legend-label">Hemp + Poppy</span></div>
-                    <div class="legend-detail">Hemp hearts and<br>poppy seeds.</div>
+        <div class="lu-panels">
+            <article class="lu-panel on" id="crunch" role="tabpanel" aria-labelledby="tab-crunch" style="--tint:rgba(194,96,144,0.20)">
+                <figure class="lu-fig">{% include "art-crunch.njk" %}<figcaption>Chocolate shell, fruit coat, crunchy core</figcaption></figure>
+                <div>
+                    <p class="lu-name">GÜTE Crunch</p>
+                    <h3 class="lu-h">Real fruit.<br><em>Dark chocolate shell.</em></h3>
+                    <p class="lu-copy">The original. A baked ancient-grain core, dusted with real blueberry, cranberry or lemon, then coated in dark chocolate.</p>
+                    <dl class="lu-stats"><div><dt>fiber</dt><dd>10g</dd></div><div><dt>plant protein</dt><dd>6g</dd></div><div><dt>grains &amp; seeds</dt><dd>7</dd></div></dl>
+                    <p class="lu-per">Per serving of 2 sticks (about 42g)</p>
+                    <div class="lu-cta"><a href="#order" class="pp-cta">Order now →</a><a href="/products/crunch.html" class="lu-more">See the crunch</a></div>
                 </div>
-                <div class="legend-item">
-                    <div class="legend-dot-row"><div class="ldot ldot-pump"></div><span class="legend-label">Pumpkin + Sunflower</span></div>
-                    <div class="legend-detail">Pumpkin and<br>sunflower seeds.</div>
+            </article>
+            <article class="lu-panel" id="cookie" role="tabpanel" aria-labelledby="tab-cookie" style="--tint:rgba(200,164,106,0.34)">
+                <figure class="lu-fig">{% include "art-cookie.njk" %}<figcaption>Hemp + poppy, or pumpkin + sunflower</figcaption></figure>
+                <div>
+                    <p class="lu-name">Gute Cookie</p>
+                    <h3 class="lu-h">Sweet from dates.<br><em>Only dates.</em></h3>
+                    <p class="lu-copy">The same core, baked into a cookie with olive oil and coconut oil, then topped with seeds.</p>
+                    <dl class="lu-stats"><div><dt>added sugar</dt><dd>0g</dd></div><div><dt>fiber</dt><dd>3g</dd></div><div><dt>plant protein</dt><dd>4g</dd></div></dl>
+                    <p class="lu-per">Per cookie (28g), 4 in a pack</p>
+                    <div class="lu-cta"><a href="#order" class="pp-cta">Order now →</a><a href="/products/cookie.html" class="lu-more">See the cookie</a></div>
                 </div>
-                <div class="legend-item">
-                    <div class="legend-dot-row"><div class="ldot ldot-grain"></div><span class="legend-label">Same core</span></div>
-                    <div class="legend-detail">Seven grains and seeds, plant protein, six fibers.</div>
+            </article>
+            <article class="lu-panel" id="sticks" role="tabpanel" aria-labelledby="tab-sticks" style="--tint:rgba(196,134,42,0.22)">
+                <figure class="lu-fig">{% include "art-sticks.njk" %}<figcaption>Seed topping, thin chocolate, toasted core</figcaption></figure>
+                <div>
+                    <p class="lu-name">GÜTE Sticks</p>
+                    <h3 class="lu-h">Thinner.<br><em>Toastier.</em></h3>
+                    <p class="lu-copy">The Crunch core as a slim stick, baked until nutty, with a lighter coat of chocolate and a crust of hemp hearts and poppy seeds.</p>
+                    <dl class="lu-stats"><div><dt>fiber</dt><dd>6g</dd></div><div><dt>plant protein</dt><dd>6g</dd></div><div><dt>sticks a pack</dt><dd>6</dd></div></dl>
+                    <p class="lu-per">Per serving of 3 sticks (36g)</p>
+                    <div class="lu-cta"><a href="#order" class="pp-cta">Order now →</a><a href="/products/sticks.html" class="lu-more">See the sticks</a></div>
                 </div>
-            </div>
-        </div>
-        <div class="reveal d1">
-            <p class="product-sku">Gute Cookie / Hemp + Poppy · Pumpkin + Sunflower</p>
-            <h2 class="product-headline">Sweet from dates.<br><em>Only dates.</em></h2>
-            <p class="product-hook">The GÜTE core, baked into a cookie. Date powder is the only sweetener on the label.</p>
-            <div class="selling-points">
-                <div class="sp-row"><span class="sp-tag">0g Added</span><span class="sp-text"><strong>No added sugar.</strong> Date powder does all the sweetening.</span></div>
-                <div class="sp-row"><span class="sp-tag">Per Cookie</span><span class="sp-text"><strong>3g fiber, 4g protein</strong> and 130 calories in each 28g cookie.</span></div>
-                <div class="sp-row"><span class="sp-tag">Two Tops</span><span class="sp-text"><strong>Pick your seeds.</strong> Hemp hearts and poppy, or pumpkin and sunflower.</span></div>
-                <div class="sp-row"><span class="sp-tag">Good Fats</span><span class="sp-text"><strong>Olive oil and coconut oil.</strong> No butter, no eggs.</span></div>
-            </div>
-            <p class="product-serving">4 cookies per pack &nbsp;·&nbsp; 1 cookie (28g) per serving</p>
-            <div class="product-cta"><a href="#order" class="pp-cta">Order now →</a><a href="/products/cookie.html" class="pp-link">See Gute Cookie</a></div>
+            </article>
         </div>
     </div>
-</section>
-
-<section class="product-section is-sticks" id="sticks">
-    <div class="product-inner">
-        <div class="bar-wrap reveal">
-            {% include "art-sticks.njk" %}
-            <div class="bar-legend">
-                <div class="legend-item">
-                    <div class="legend-dot-row"><div class="ldot ldot-hemp"></div><span class="legend-label">Seed Topping</span></div>
-                    <div class="legend-detail">Hemp hearts and<br>poppy seeds.</div>
-                </div>
-                <div class="legend-item">
-                    <div class="legend-dot-row"><div class="ldot ldot-choco"></div><span class="legend-label">Thin Coat</span></div>
-                    <div class="legend-detail">A lighter layer of<br>dark chocolate.</div>
-                </div>
-                <div class="legend-item">
-                    <div class="legend-dot-row"><div class="ldot ldot-grain"></div><span class="legend-label">Toasty Core</span></div>
-                    <div class="legend-detail">The Crunch core,<br>shaped thinner.</div>
-                </div>
-            </div>
-        </div>
-        <div class="reveal d1">
-            <p class="product-sku">GÜTE Sticks / Dark Chocolate · Hemp + Poppy</p>
-            <h2 class="product-headline">Thinner. Toastier.<br><em>Made to share.</em></h2>
-            <p class="product-hook">The Crunch core in a slim stick, baked until it turns toasty and nutty, with less chocolate and more seeds.</p>
-            <div class="selling-points">
-                <div class="sp-row"><span class="sp-tag">6g + 6g</span><span class="sp-text"><strong>6g fiber and 6g protein</strong> in three sticks (36g).</span></div>
-                <div class="sp-row"><span class="sp-tag">Thin Coat</span><span class="sp-text"><strong>A lighter layer of dark chocolate,</strong> so the toasted grain comes through.</span></div>
-                <div class="sp-row"><span class="sp-tag">Seeded</span><span class="sp-text"><strong>Hemp hearts and poppy seeds</strong> on every stick, for extra crunch.</span></div>
-                <div class="sp-row"><span class="sp-tag">Six Pack</span><span class="sp-text"><strong>Six sticks in a pack.</strong> Two servings, or one very good friend.</span></div>
-            </div>
-            <p class="product-serving">6 sticks per pack &nbsp;·&nbsp; 3 sticks (36g) per serving</p>
-            <div class="product-cta"><a href="#order" class="pp-cta">Order now →</a><a href="/products/sticks.html" class="pp-link">See GÜTE Sticks</a></div>
-        </div>
-    </div>
-</section>
-
-<!-- TWO TIERS -->
-<section class="tiers-section">
-    <div class="tiers-inner">
-        <div class="tiers-head">
-            <div class="reveal">
-                <p class="tiers-eyebrow">The Lineup / GÜTE Crunch</p>
-                <h2 class="tiers-title">Same core.<br><em>Two chocolates.</em></h2>
-            </div>
-            <figure class="tiers-photo reveal d1"><img src="/images/products/crunch-pair.jpg" alt="Two GÜTE Crunch bars in dark chocolate" loading="lazy"></figure>
-        </div>
-        <div class="tiers-grid">
-            <div class="tier-card main reveal">
-                <div class="tier-top">
-                    <span class="tier-pill">Belgian</span>
-                    <p class="tier-sku">GÜTE CRUNCH — R · LEM / BLU / CRN</p>
-                    <h3 class="tier-name">Belgian Dark<br><em>Chocolate</em></h3>
-                    <p class="tier-oneliner">The everyday crunch. 72% Belgian dark chocolate over a fruit-dusted ancient grain core. Three flavors — Lemon, Blueberry, Cranberry. Cleaner than anything next to it.</p>
-                </div>
-                <div class="tier-bottom">
-                    <div class="tier-attrs">
-                        <div class="tier-attr"><div class="adot"></div><span class="atext">72% Belgian Dark Chocolate Shell</span></div>
-                        <div class="tier-attr"><div class="adot"></div><span class="atext">Lemon · Blueberry · Cranberry</span></div>
-                        <div class="tier-attr"><div class="adot"></div><span class="atext">10g Fiber · 6g Protein · 7 Grains &amp; Seeds</span></div>
-                        <div class="tier-attr"><div class="adot"></div><span class="atext">Gluten Free · Vegan · Low-FODMAP</span></div>
-                        <div class="tier-attr"><div class="adot"></div><span class="atext">No Artificial Flavors, Colors, or Preservatives</span></div>
-                    </div>
-                </div>
-            </div>
-            <div class="tier-card prem reveal d1">
-                <div class="tier-top">
-                    <span class="tier-pill">Premium</span>
-                    <p class="tier-sku">GÜTE CRUNCH — D · LEM / BLU / CRN</p>
-                    <h3 class="tier-name">Date Sweetened<br><em>Dark Chocolate</em></h3>
-                    <p class="tier-oneliner">No sugar added at all. The shell is 70% Just Date dark chocolate — sweetened entirely by dates, never cane sugar — so it's richer, more complex, and clean from core to coat.</p>
-                </div>
-                <div class="tier-bottom">
-                    <div class="tier-attrs">
-                        <div class="tier-attr"><div class="adot"></div><span class="atext">70% Just Date Dark Chocolate Shell</span></div>
-                        <div class="tier-attr"><div class="adot"></div><span class="atext">Formulated Without Major Allergens</span></div>
-                        <div class="tier-attr"><div class="adot"></div><span class="atext">Keto Friendly · GLP-1 Friendly</span></div>
-                        <div class="tier-attr"><div class="adot"></div><span class="atext">Same 10g Fiber · 6g Protein Core</span></div>
-                        <div class="tier-attr"><div class="adot"></div><span class="atext">Vegan · Gluten Free · Low-FODMAP</span></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- NEW FROM THE GÜTE KITCHEN -->
-<section class="pp-section">
-    <div class="pp-section-inner">
-        {% from "product-card.njk" import productCard %}
-        <p class="pp-eyebrow" style="color:var(--stamp);opacity:1;">From the GÜTE kitchen</p>
-        <h2 class="pp-section-title">Same core.<br><em>New shapes.</em></h2>
-        <div class="pc-grid">
-            {% for p in products %}{{ productCard(p) }}{% endfor %}
-        </div>
-        <div class="pp-links" style="margin-top:2rem;">
-            <a href="/products.html" class="pp-link">See the whole lineup →</a>
-        </div>
-    </div>
+    <script>
+    (function () {
+        var root = document.getElementById('lineup');
+        var tabs = Array.from(root.querySelectorAll('.lu-tab'));
+        var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+        root.classList.add('js-tabs');
+        function pick(i, focus) {
+            i = (i + tabs.length) % tabs.length;
+            tabs.forEach(function (t, k) {
+                t.setAttribute('aria-selected', k === i);
+                t.tabIndex = k === i ? 0 : -1;
+                panels[k].classList.toggle('on', k === i);
+            });
+            if (focus) tabs[i].focus();
+        }
+        tabs.forEach(function (t, i) {
+            t.addEventListener('click', function () { pick(i); });
+            t.addEventListener('keydown', function (e) {
+                var to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+                if (to !== undefined) { e.preventDefault(); pick(to, true); }
+            });
+        });
+        // /#cookie and /#sticks open that tab
+        function fromHash() { var i = panels.findIndex(function (p) { return '#' + p.id === location.hash; }); if (i > -1) pick(i); }
+        window.addEventListener('hashchange', fromHash);
+        fromHash();
+    })();
+    </script>
 </section>
 
 <!-- ORDER NOW (settings: _data/shop.js · backend: google-apps-script/Code.gs) -->
