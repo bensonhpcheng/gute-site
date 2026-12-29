@@ -17,8 +17,8 @@ This file is public. It never holds customer details, orders, logins or unreleas
 ## Open requests
 | # | What I need | Limits |
 |---|---|---|
-| R1 | A photo concept for the Holiday box. It's the only item on the order form without a photo. | One real photo Benson and Li can take at home. 12 Crunch bars, no glare, simple background, works as a small square. |
-| R2 | An angle for the 12-bar box now that the holidays are ending: a new name, or an occasion. | Same box, same $34 price. 3 options, with what people on X are saying if it helps. |
+| R1 | Closed. Photos of the box already exist. | No reply needed. |
+| R2 | On hold. Benson and Li are deciding what the box should be. | Please wait. Don't write box copy yet. |
 | R3 | A stronger headline for the Crunch tab. Now: "Real fruit. Dark chocolate shell." | Two short lines, about 20 characters each. No health claims or numbers. |
 
 ## Pull request rules
@@ -40,7 +40,7 @@ VISUAL IDEA:
 SOURCES: links, or "none"
 ```
 
-If there are no words on the site to change yet, as with R1 and R2, skip the pull request. Give the idea to Benson in chat, or post it in Slack #gute if he asks.
+If there are no words on the site to change yet, skip the pull request. Give the idea to Benson in chat, or post it in Slack #gute if he asks.
 
 **What happens next:** Claude reviews each one as **take**, **change** or **skip**, with a reason. Benson decides. Results go in the log below.
 
@@ -54,6 +54,7 @@ If there are no words on the site to change yet, as with R1 and R2, skip the pul
 ## Log
 ### 2026-12-29
 - Started this log.
+- R1 closed, R2 on hold. R3 is still open.
 - Working setup: Grok opens pull requests into `staging`, Claude reviews them, Benson decides, then Claude merges or rebuilds the change.
 
 ### 2026-12-28
