@@ -26,7 +26,7 @@ This file is public. It never holds customer details, orders, logins or unreleas
 2. One change per pull request, and no more than three open at once.
 3. Change visible words only, in `index.njk`, `products.njk`, `product.njk`, `story.njk` or `_data/products.js`.
 4. Leave everything else alone: styles, scripts, layout, images, prices, nutrition numbers, ingredients, allergens, `_data/shop.js`, `google-apps-script/`, `.github/` and this log. If your idea needs one of those, describe it instead.
-5. Never merge, close someone else's pull request, or push straight to `staging` or `main`.
+5. Work on staging only. Only Benson, through Claude, sends anything to `main`, and GitHub blocks direct pushes to it. Never merge, close someone else's pull request, or push straight to `staging` or `main`.
 6. This repo is public. Nothing from Slack, orders, finances or stock.
 7. Title: `[Grok] R3: Crunch tab headline`. Description:
 
