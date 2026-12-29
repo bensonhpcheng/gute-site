@@ -27,6 +27,11 @@ const ITEMS = {
   sticks: { name: 'Sticks (6-pack)',                  price: 7,  packs: 1 },
   box:    { name: 'Holiday box (12 Crunch bars)',          price: 34, packs: 6 },
 };
+// The Güte Dozen: when an order carries flavor picks (boxPicks), the box line
+// uses this name and lists them. Orders without picks stay "Holiday box".
+const BOX_PICK_NAME = 'The Güte Dozen (12 Crunch bars)';
+const BOX_SIZE      = 12;    // bars per box, picked in pairs
+const BOX_FLAVORS   = { original: 'Original', blueberry: 'Blueberry', strawberry: 'Strawberry', lemon: 'Lemon' };
 const COUNTIES     = ['Essex', 'Hudson', 'Passaic', 'Morris', 'Union']; // PLACEHOLDER — confirm
 const WEEKLY_CAP   = 40;     // packs per week (holiday box = 6). PLACEHOLDER — confirm
 const MAX_QTY      = 20;     // per item per order
@@ -99,13 +104,17 @@ function handleOrder(d) {
   }
 
   // 2) Price it server-side
+  const picks = boxPicksText(d);
+  if (picks === null) return { status: 'invalid', message: 'Please pick ' + BOX_SIZE + ' bars for your box, in pairs.' };
   const lines = [];
   let total = 0, packs = 0;
   Object.keys(ITEMS).forEach(function (sku) {
     const q = Math.floor(Number((d.items || {})[sku]) || 0);
     if (q > 0) {
       const qty = Math.min(q, MAX_QTY);
-      lines.push({ name: ITEMS[sku].name, qty: qty, amount: qty * ITEMS[sku].price });
+      const picked = sku === 'box' && picks;
+      lines.push({ name: picked ? BOX_PICK_NAME : ITEMS[sku].name, qty: qty, amount: qty * ITEMS[sku].price,
+                   detail: picked ? (qty > 1 ? 'Each box: ' : '') + picks : '' });
       total += qty * ITEMS[sku].price;
       packs += qty * ITEMS[sku].packs;
     }
@@ -129,7 +138,7 @@ function handleOrder(d) {
     props.setProperty('ORDER_SEQ', String(seq));
     orderId = ORDER_PREFIX + seq;
 
-    const itemsText = lines.map(function (l) { return l.name + ' × ' + l.qty; }).join('\n');
+    const itemsText = lines.map(function (l) { return l.name + ' × ' + l.qty + (l.detail ? '\n  ' + l.detail : ''); }).join('\n');
     row = [orderId, now, 'Unpaid', payBy, '', '', name, email, phone, address, county, zip,
            itemsText, packs, total, notes, week];
     sheet.appendRow(row);
@@ -152,6 +161,19 @@ function handleOrder(d) {
     zelle: ZELLE,
     venmo: VENMO,
   };
+}
+
+/* Flavor picks as text ("2 Original, 4 Blueberry, …"). '' = no box or no picks
+   sent; null = picks that don't add up, so the order is refused. */
+function boxPicksText(d) {
+  if (!(Number((d.items || {}).box) >= 1) || d.boxPicks == null) return '';
+  const p = d.boxPicks;
+  if (typeof p !== 'object' || Object.keys(p).some(function (k) { return !Object.prototype.hasOwnProperty.call(BOX_FLAVORS, k); })) return null;
+  const ids = Object.keys(BOX_FLAVORS).filter(function (k) { return p[k]; });
+  const ok = ids.every(function (k) { return typeof p[k] === 'number' && p[k] > 0 && p[k] % 2 === 0; });
+  const sum = ids.reduce(function (s, k) { return s + p[k]; }, 0);
+  if (!ok || sum !== BOX_SIZE) return null;
+  return ids.map(function (k) { return p[k] + ' ' + BOX_FLAVORS[k]; }).join(', ');
 }
 
 function packsThisWeek(sheet, week) {
@@ -265,6 +287,7 @@ function shell(inner) {
 function sendOrderConfirmation(o) {
   const rows = o.lines.map(function (l) {
     return '<tr><td style="padding:6px 0;border-bottom:1px solid #eee">' + esc(l.name) + ' × ' + l.qty +
+           (l.detail ? '<br><span style="color:#666;font-size:13px">' + esc(l.detail) + '</span>' : '') +
            '</td><td style="padding:6px 0;border-bottom:1px solid #eee;text-align:right">$' + l.amount + '</td></tr>';
   }).join('');
   const html = shell(
@@ -289,7 +312,7 @@ function sendOrderConfirmation(o) {
 
 function sendTeamAlert(o) {
   const body = 'New order ' + o.orderId + '\n\n' +
-    o.lines.map(function (l) { return '- ' + l.name + ' × ' + l.qty + '  $' + l.amount; }).join('\n') +
+    o.lines.map(function (l) { return '- ' + l.name + ' × ' + l.qty + '  $' + l.amount + (l.detail ? '\n    ' + l.detail : ''); }).join('\n') +
     '\nTotal: $' + o.total + '\n\n' + o.name + '\n' + o.email + '\n' + o.phone + '\n' + o.address + ' (' + o.county + ')\n' +
     (o.notes ? '\nNotes: ' + o.notes + '\n' : '') + '\nPay by: ' + fmt(o.payBy) +
     '\n\nMark it Paid in the Orders tab when Venmo/Zelle arrives.';

@@ -75,6 +75,8 @@
     clearErr();
     const order = { action: "order", items: {} };
     items.forEach((row) => { const q = qtyOf(row); if (q > 0) order.items[row.dataset.sku] = q; });
+    // set by the box flavor picker, when the page has one (bars per box, 12 in total)
+    if (order.items.box && form.dataset.boxPicks) order.boxPicks = JSON.parse(form.dataset.boxPicks);
     order.name = $("oName").value.trim();
     order.phone = $("oPhone").value.trim();
     order.email = $("oEmail").value.trim();

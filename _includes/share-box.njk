@@ -1,5 +1,5 @@
-{# DRAFT, staging only: flavor picker for the Share Box (settings: shareBoxDraft in _data/shop.js).
-   Self-contained, so js/order.js and the live order form stay unchanged. #}
+{# DRAFT, staging only: flavor picker for The Güte Dozen (settings: shareBoxDraft in _data/shop.js).
+   Hands the picks to js/order.js through data-box-picks on the form. The live order form has no picker. #}
 <style>
     .sb { display: none; margin: 0 0 1.75rem; padding: 1.5rem; background: rgba(240,230,208,0.06); border-radius: 0 0 12px 12px; }
     .sb.on { display: grid; grid-template-columns: 220px 1fr; gap: 1.75rem; align-items: start; }
@@ -37,7 +37,7 @@
     </div>
     <div>
         {% for f in shop.shareBoxDraft.flavors %}
-        <div class="sb-row" data-letter="{{ f.letter }}" data-name="{{ f.name }}" data-mix="{{ f.mix }}">
+        <div class="sb-row" data-id="{{ f.id }}" data-letter="{{ f.letter }}" data-name="{{ f.name }}" data-mix="{{ f.mix }}">
             <div class="sb-name">{{ f.name }}{% if f.only %}<br><span class="sb-only">Only in the box</span>{% else %}<small>{{ f.note }}</small>{% endif %}</div>
             <div class="ord-qty"><button type="button" data-pair="-2" aria-label="Remove 2 {{ f.name }}">−</button><output>0</output><button type="button" data-pair="2" aria-label="Add 2 {{ f.name }}">+</button></div>
         </div>
@@ -82,17 +82,20 @@
     // checked before order.js handles the submit
     form.addEventListener('submit', function (e) {
         var old = document.getElementById('sbDone'); if (old) old.remove();
+        delete form.dataset.boxPicks;
         if (!boxes()) return;
         if (sum() < SIZE) {
             e.preventDefault(); e.stopImmediatePropagation();
             var err = document.getElementById('orderErr');
-            err.textContent = 'Your Share Box needs ' + (SIZE - sum()) + ' more bars.'; err.classList.add('on');
+            err.textContent = 'Your Güte Dozen needs ' + (SIZE - sum()) + ' more bars.'; err.classList.add('on');
             var c = box.querySelector('.sb-count'); c.textContent = 'Pick ' + (SIZE - sum()) + ' more to order.'; c.classList.add('need');
             box.scrollIntoView({ behavior: 'smooth', block: 'center' });
             return document.getElementById('sbTitle').focus({ preventScroll: true });
         }
+        var send = {}; rows.forEach(function (r, i) { if (picks[i]) send[r.dataset.id] = picks[i]; });
+        form.dataset.boxPicks = JSON.stringify(send);
         var p = document.createElement('p'); p.id = 'sbDone';
-        p.textContent = (boxes() > 1 ? boxes() + ' Share Boxes, each with ' : 'Your Share Box: ') + rows.map(function (r, i) { return picks[i] ? picks[i] + ' ' + r.dataset.name : ''; }).filter(Boolean).join(', ') + '.';
+        p.textContent = (boxes() > 1 ? boxes() + ' Güte Dozens, each with ' : 'Your Güte Dozen: ') + rows.map(function (r, i) { return picks[i] ? picks[i] + ' ' + r.dataset.name : ''; }).filter(Boolean).join(', ') + '.';
         document.querySelector('#orderDone .od-num').after(p);
     }, true);
     draw();
