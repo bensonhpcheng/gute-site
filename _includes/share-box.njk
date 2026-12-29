@@ -2,7 +2,7 @@
    Hands the picks to js/order.js through data-box-picks on the form. The live order form has no picker. #}
 <style>
     .sb { display: none; margin: 0 0 1.75rem; padding: 1.5rem; background: rgba(240,230,208,0.06); border-radius: 0 0 12px 12px; }
-    .sb.on { display: grid; grid-template-columns: 220px 1fr; gap: 1.75rem; align-items: start; }
+    .sb.on { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 1.75rem; align-items: start; }
     .sb-head { grid-column: 1 / -1; }
     .sb-title { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 1.8rem; line-height: 1.1; color: var(--parchment); outline: 0; }
     .sb-sub { font-size: 0.88rem; line-height: 1.55; color: rgba(240,230,208,0.75); margin-top: 0.4rem; }
@@ -22,14 +22,14 @@
     .sb-tools .ord-link { font-family: inherit; padding: 0.6rem 0; font-size: 0.9rem; }
     .sb-many { display: none; }
     @media (max-width: 640px) {
-        .sb.on { grid-template-columns: 1fr; gap: 1.25rem; padding: 1.25rem 1rem; }
+        .sb.on { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 1.25rem 1rem; }
         .sb-slot { aspect-ratio: 1 / 1.7; }
     }
 </style>
 <div class="sb" id="shareBox" role="group" aria-labelledby="sbTitle">
     <div class="sb-head">
         <h3 class="sb-title" id="sbTitle" tabindex="-1">Pick your 12.</h3>
-        <p class="sb-sub">Choose in pairs. Strawberry and Lemon come only in the box.<span class="sb-many"> Each box gets the same mix.</span></p>
+        <p class="sb-sub">Choose in pairs. New for Valentine's: Strawberry, only in the box.<span class="sb-many"> Each box gets the same mix.</span></p>
     </div>
     <div>
         <div class="sb-tray" aria-hidden="true">{% for n in range(12) %}<span class="sb-slot"></span>{% endfor %}</div>
@@ -38,7 +38,7 @@
     <div>
         {% for f in shop.shareBoxDraft.flavors %}
         <div class="sb-row" data-id="{{ f.id }}" data-letter="{{ f.letter }}" data-name="{{ f.name }}" data-mix="{{ f.mix }}">
-            <div class="sb-name">{{ f.name }}{% if f.only %}<br><span class="sb-only">Only in the box</span>{% else %}<small>{{ f.note }}</small>{% endif %}</div>
+            <div class="sb-name">{{ f.name }}{% if f.tag %}<br><span class="sb-only">{{ f.tag }}</span>{% else %}<small>{{ f.note }}</small>{% endif %}</div>
             <div class="ord-qty"><button type="button" data-pair="-2" aria-label="Remove 2 {{ f.name }}">−</button><output>0</output><button type="button" data-pair="2" aria-label="Add 2 {{ f.name }}">+</button></div>
         </div>
         {% endfor %}

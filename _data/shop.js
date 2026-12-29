@@ -21,15 +21,17 @@ module.exports = {
   // Flavor ids must match BOX_FLAVORS in Code.gs. Redeploy Code.gs before this goes live.
   shareBoxDraft: {
     rows: {
-      crunch: { detail: "2 bars · Original or Blueberry" },
+      crunch: { detail: "2 bars · Original, Blueberry or Cranberry" },
       box:    { name: "The Güte Dozen", detail: "Pick your 12 Crunch bars", image: "/images/products/share-box-open.jpg" },
     },
     // mix = bars in the ready-made box. Bars are picked in pairs, 12 in total.
+    // tag = pill under the name (box-only flavors).
     flavors: [
-      { id: "original", letter: "O", name: "Original",   note: "Flaky sea salt", mix: 2 },
-      { id: "blueberry", letter: "B", name: "Blueberry",  note: "Freeze-dried blueberry", mix: 4 },
-      { id: "strawberry", letter: "S", name: "Strawberry", note: "Freeze-dried strawberry", mix: 4, only: true },
-      { id: "lemon", letter: "L", name: "Lemon",      note: "Dehydrated lemon juice", mix: 2, only: true },
+      { id: "original",   letter: "O", name: "Original",   note: "Flaky sea salt", mix: 2 },
+      { id: "blueberry",  letter: "B", name: "Blueberry",  note: "Freeze-dried blueberry", mix: 2 },
+      { id: "cranberry",  letter: "C", name: "Cranberry",  note: "Freeze-dried cranberry", mix: 2 },
+      { id: "strawberry", letter: "S", name: "Strawberry", tag: "Valentine's launch", mix: 4 },
+      { id: "lemon",      letter: "L", name: "Lemon",      tag: "Only in the box", mix: 2 },
     ],
   },
 

@@ -31,7 +31,7 @@ const ITEMS = {
 // uses this name and lists them. Orders without picks stay "Holiday box".
 const BOX_PICK_NAME = 'The Güte Dozen (12 Crunch bars)';
 const BOX_SIZE      = 12;    // bars per box, picked in pairs
-const BOX_FLAVORS   = { original: 'Original', blueberry: 'Blueberry', strawberry: 'Strawberry', lemon: 'Lemon' };
+const BOX_FLAVORS   = { original: 'Original', blueberry: 'Blueberry', cranberry: 'Cranberry', strawberry: 'Strawberry', lemon: 'Lemon' };
 const COUNTIES     = ['Essex', 'Hudson', 'Passaic', 'Morris', 'Union']; // PLACEHOLDER — confirm
 const WEEKLY_CAP   = 40;     // packs per week (holiday box = 6). PLACEHOLDER — confirm
 const MAX_QTY      = 20;     // per item per order
