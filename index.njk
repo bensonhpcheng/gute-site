@@ -347,7 +347,9 @@ permalink: /index.html
 
         <form id="orderForm" class="reveal d1" novalidate data-endpoint="{{ shop.endpoint }}" data-hold="{{ shop.holdHours }}" data-venmo="{{ shop.venmo }}" data-zelle="{{ shop.zelle }}">
             <div class="ord-items">
-                {% for it in shop.items %}
+                {% for base in shop.items %}
+                {%- set d = shop.shareBoxDraft.rows[base.sku] if env.staging else false %}
+                {%- set it = { sku: base.sku, price: base.price, name: d.name or base.name, detail: d.detail or base.detail, image: d.image or base.image } if d else base %}
                 <div class="ord-item" data-sku="{{ it.sku }}" data-price="{{ it.price }}">
                     {% if it.image %}<img class="ord-thumb" src="{{ it.image }}" alt="" loading="lazy">{% else %}<div class="ord-thumb"></div>{% endif %}
                     <div class="ord-info"><b>{{ it.name }}</b><span>{{ it.detail }}</span> <span class="ord-price">· ${{ it.price }}</span></div>
@@ -355,6 +357,7 @@ permalink: /index.html
                     <div class="ord-line">$0</div>
                 </div>
                 {% endfor %}
+                {%- if env.staging %}{% include "share-box.njk" %}{% endif %}
             </div>
             <div class="form-row">
                 <div class="form-group"><label for="oName">First &amp; last name</label><input type="text" id="oName" autocomplete="name" required></div>

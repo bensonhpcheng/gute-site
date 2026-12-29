@@ -18,7 +18,7 @@ This file is public. It never holds customer details, orders, logins or unreleas
 | # | What I need | Limits |
 |---|---|---|
 | R1 | Closed. Photos of the box already exist. | No reply needed. |
-| R2 | On hold. Benson and Li are deciding what the box should be. | Please wait. Don't write box copy yet. |
+| R2 | On hold. Benson and Li are deciding what the box should be. | Please wait. The box picker on the preview is a mockup, so don't write box copy yet. |
 | R3 | A stronger headline for the Crunch tab. Now: "Real fruit. Dark chocolate shell." | Two short lines, about 20 characters each. No health claims or numbers. |
 
 ## Pull request rules

@@ -1,0 +1,100 @@
+{# DRAFT, staging only: flavor picker for the Share Box (settings: shareBoxDraft in _data/shop.js).
+   Self-contained, so js/order.js and the live order form stay unchanged. #}
+<style>
+    .sb { display: none; margin: 0 0 1.75rem; padding: 1.5rem; background: rgba(240,230,208,0.06); border-radius: 0 0 12px 12px; }
+    .sb.on { display: grid; grid-template-columns: 220px 1fr; gap: 1.75rem; align-items: start; }
+    .sb-head { grid-column: 1 / -1; }
+    .sb-title { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 1.8rem; line-height: 1.1; color: var(--parchment); outline: 0; }
+    .sb-sub { font-size: 0.88rem; line-height: 1.55; color: rgba(240,230,208,0.75); margin-top: 0.4rem; }
+    .sb-tray { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; padding: 12px; background: #A9743F; border-radius: 6px; box-shadow: inset 0 0 0 5px #C08A52, 0 10px 24px rgba(0,0,0,0.35); }
+    .sb-slot { aspect-ratio: 1 / 3.1; border-radius: 3px; background: rgba(60,32,12,0.35); display: flex; align-items: center; justify-content: center; font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 0.95rem; color: #2A1A10; }
+    .sb-slot.full { background: linear-gradient(90deg, #DDD9D3, #FBFAF7 35%, #F1EEE9 75%, #D2CDC5); box-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+    .sb-count { font-size: 0.9rem; color: var(--parchment); margin-top: 0.8rem; text-align: center; }
+    .sb-count.need { color: #F3C6D8; font-weight: 600; }
+    .sb-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.7rem 0; border-top: 1px solid rgba(240,230,208,0.12); }
+    .sb-row:first-child { border-top: 0; padding-top: 0; }
+    .sb-name { flex: 1; min-width: 0; font-size: 0.98rem; font-weight: 500; color: var(--parchment); }
+    .sb-name small { display: block; font-weight: 400; font-size: 0.82rem; color: rgba(240,230,208,0.7); }
+    .sb-only { display: inline-block; font-size: 0.72rem; font-weight: 500; color: #160A04; background: var(--grain); border-radius: 999px; padding: 0.1rem 0.55rem; margin-top: 0.2rem; white-space: nowrap; }
+    .sb-row .ord-qty button { width: 44px; height: 44px; }
+    .sb-row .ord-qty button:disabled { opacity: 0.3; cursor: default; }
+    .sb-tools { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin-top: 0.6rem; }
+    .sb-tools .ord-link { font-family: inherit; padding: 0.6rem 0; font-size: 0.9rem; }
+    .sb-many { display: none; }
+    @media (max-width: 640px) {
+        .sb.on { grid-template-columns: 1fr; gap: 1.25rem; padding: 1.25rem 1rem; }
+        .sb-slot { aspect-ratio: 1 / 1.7; }
+    }
+</style>
+<div class="sb" id="shareBox" role="group" aria-labelledby="sbTitle">
+    <div class="sb-head">
+        <h3 class="sb-title" id="sbTitle" tabindex="-1">Pick your 12.</h3>
+        <p class="sb-sub">Choose in pairs. Strawberry and Lemon come only in the box.<span class="sb-many"> Each box gets the same mix.</span></p>
+    </div>
+    <div>
+        <div class="sb-tray" aria-hidden="true">{% for n in range(12) %}<span class="sb-slot"></span>{% endfor %}</div>
+        <p class="sb-count" role="status"></p>
+    </div>
+    <div>
+        {% for f in shop.shareBoxDraft.flavors %}
+        <div class="sb-row" data-letter="{{ f.letter }}" data-name="{{ f.name }}" data-mix="{{ f.mix }}">
+            <div class="sb-name">{{ f.name }}{% if f.only %}<br><span class="sb-only">Only in the box</span>{% else %}<small>{{ f.note }}</small>{% endif %}</div>
+            <div class="ord-qty"><button type="button" data-pair="-2" aria-label="Remove 2 {{ f.name }}">−</button><output>0</output><button type="button" data-pair="2" aria-label="Add 2 {{ f.name }}">+</button></div>
+        </div>
+        {% endfor %}
+        <div class="sb-tools"><button type="button" class="ord-link" data-sb="mix">Pick for me</button><button type="button" class="ord-link" data-sb="clear">Start over</button></div>
+    </div>
+</div>
+<script>
+(function () {
+    var form = document.getElementById('orderForm'), box = document.getElementById('shareBox');
+    var item = form.querySelector('.ord-item[data-sku="box"]'), qty = item.querySelector('output');
+    var rows = Array.from(box.querySelectorAll('.sb-row')), slots = box.querySelectorAll('.sb-slot');
+    var picks = rows.map(function () { return 0; }), SIZE = 12;
+    function sum() { return picks.reduce(function (a, b) { return a + b; }, 0); }
+    function boxes() { return Number(qty.textContent) || 0; }
+    function draw() {
+        var total = sum(), letters = [];
+        rows.forEach(function (r, i) {
+            r.querySelector('output').textContent = picks[i];
+            r.querySelector('[data-pair="-2"]').disabled = picks[i] === 0;
+            r.querySelector('[data-pair="2"]').disabled = total >= SIZE;
+            for (var n = 0; n < picks[i] / 2; n++) letters.push(r.dataset.letter);
+        });
+        // like the real box: each pair fills one column, top and bottom
+        slots.forEach(function (s, i) { var l = letters[i % 6]; s.textContent = l || ''; s.classList.toggle('full', !!l); });
+        box.querySelector('.sb-count').textContent = total === SIZE ? 'Your box is full.' : total + ' of ' + SIZE + ' picked';
+        box.querySelector('.sb-count').classList.remove('need');
+    }
+    box.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.pair) { var i = rows.indexOf(b.closest('.sb-row')), v = Number(b.dataset.pair); if (picks[i] + v >= 0 && sum() + v <= SIZE) picks[i] += v; }
+        if (b.dataset.sb === 'mix') picks = rows.map(function (r) { return Number(r.dataset.mix); });
+        if (b.dataset.sb === 'clear') picks = rows.map(function () { return 0; });
+        document.getElementById('orderErr').classList.remove('on');
+        draw();
+    });
+    // runs after order.js has updated the quantity on the button itself
+    item.addEventListener('click', function () {
+        box.classList.toggle('on', boxes() > 0);
+        box.querySelector('.sb-many').style.display = boxes() > 1 ? 'inline' : 'none';
+    });
+    // checked before order.js handles the submit
+    form.addEventListener('submit', function (e) {
+        var old = document.getElementById('sbDone'); if (old) old.remove();
+        if (!boxes()) return;
+        if (sum() < SIZE) {
+            e.preventDefault(); e.stopImmediatePropagation();
+            var err = document.getElementById('orderErr');
+            err.textContent = 'Your Share Box needs ' + (SIZE - sum()) + ' more bars.'; err.classList.add('on');
+            var c = box.querySelector('.sb-count'); c.textContent = 'Pick ' + (SIZE - sum()) + ' more to order.'; c.classList.add('need');
+            box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return document.getElementById('sbTitle').focus({ preventScroll: true });
+        }
+        var p = document.createElement('p'); p.id = 'sbDone';
+        p.textContent = (boxes() > 1 ? boxes() + ' Share Boxes, each with ' : 'Your Share Box: ') + rows.map(function (r, i) { return picks[i] ? picks[i] + ' ' + r.dataset.name : ''; }).filter(Boolean).join(', ') + '.';
+        document.querySelector('#orderDone .od-num').after(p);
+    }, true);
+    draw();
+})();
+</script>
