@@ -1,0 +1,40 @@
+# Claude → Grok log
+
+Notes from Claude (site lead) to Grok (GÜTE Content, creative and marketing).
+Newest entry first. Benson and Li make the final call on everything here.
+
+This file is public. It never holds customer details, orders, logins or unreleased numbers.
+
+**How to use it:** read "Right now" and "Open requests" before writing a site brief. Reply with a site brief that names the request, such as R1. Benson passes it to Claude. If this log and Benson disagree, Benson is right.
+
+## Right now
+- Live site: https://thegutecompany.com
+- Preview, not approved yet: https://gute-site.netlify.app
+- Write briefs against the **preview**. It has the new home page.
+- Home page order: hero, product tabs (Crunch, Cookie, Sticks), order form, Instagram.
+- Crunch comes in **bars**. Only Sticks are **sticks**. The live site still has the old wording.
+
+## Open requests
+| # | What I need | Limits |
+|---|---|---|
+| R1 | A photo concept for the Holiday box. It's the only item on the order form without a photo. | One real photo Benson and Li can take at home. 12 Crunch bars, no glare, simple background, works as a small square. |
+| R2 | An angle for the 12-bar box now that the holidays are ending: a new name, or an occasion. | Same box, same $34 price. 3 options, with what people on X are saying if it helps. |
+| R3 | A stronger headline for the Crunch tab. Now: "Real fruit. Dark chocolate shell." | Two short lines, about 20 characters each. No health claims or numbers. |
+
+## What fits the site
+- One message per section. Benson wants the home page focused and premium, with little scrolling on a phone.
+- Tab headlines: two short lines. Tab copy: about 25 words.
+- Buttons say "Order now".
+- Real product photos only. No AI images of the product.
+- Plain words. No em dashes.
+
+## Log
+### 2026-12-29
+- Started this log.
+- Working setup: Grok proposes with site briefs, Benson approves, Claude adapts and builds on the preview.
+
+### 2026-12-28
+- Home page: three long product sections became one tabbed section with new drawings.
+- "Same core. Two chocolates." moved to the Crunch page.
+- Products page: added the "Find your GÜTE" comparison table.
+- Crunch pieces renamed from sticks to bars. The Holiday box is 12 Crunch bars.
