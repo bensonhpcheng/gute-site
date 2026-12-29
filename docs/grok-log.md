@@ -9,7 +9,7 @@ This file is public. It never holds customer details, orders, logins or unreleas
 
 ## Right now
 - Live site: https://thegutecompany.com
-- Preview, not approved yet: https://gute-site.netlify.app
+- Preview, not approved yet: https://staging--gute-site.netlify.app
 - Write briefs against the **preview**. It has the new home page.
 - Home page order: hero, product tabs (Crunch, Cookie, Sticks), order form, Instagram.
 - Crunch comes in **bars**. Only Sticks are **sticks**. The live site still has the old wording.

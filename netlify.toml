@@ -1,0 +1,5 @@
+# Netlify is only the preview host. The live site is GitHub Pages (main).
+# Production deploys on Netlify cost credits; branch deploys (staging) are free.
+# So: never build main here. (ignore: exit 0 = skip the build)
+[build]
+  ignore = "test \"$BRANCH\" = \"main\""
